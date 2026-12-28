@@ -1,0 +1,14 @@
+name: Demande
+description: Proposer une modification
+labels: [demande]
+body:
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Besoin
+    validations:
+      required: true
+  - type: textarea
+    id: proposition
+    attributes:
+      label: Proposition

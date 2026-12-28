@@ -1,0 +1,31 @@
+# Grand-Désert — build de tuning RAPIDE (component build).
+# But : vérifier que le socle nettoyé et la marque compile et tourne.
+# Ce N'EST PAS la configuration de distribution (voir config/args.gn, is_official_build).
+is_debug=false
+is_component_build=true
+is_official_build=false
+symbol_level=0
+blink_symbol_level=0
+v8_symbol_level=0
+enable_nacl=false
+chrome_pgo_phase=0
+
+# Codecs propriétaires
+proprietary_codecs=true
+ffmpeg_branding="Chrome"
+
+# Services en ligne retirés — cohérent avec les patches ungoogled appliqués (core + sous-ensemble Windows)
+safe_browsing_mode=0
+enable_reporting=false
+enable_hangout_services_extension=false
+enable_mdns=false
+enable_remoting=false
+google_api_key=""
+google_default_client_id=""
+google_default_client_secret=""
+use_official_google_api_keys=false
+disable_fieldtrial_testing_config=true
+enable_widevine=false
+
+# Les patches ungoogled peuvent émettre des warnings -> ne pas les traiter en erreurs.
+treat_warnings_as_errors=false

@@ -1,0 +1,39 @@
+# Copyright 2026 apcom solutions SA
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# Grand-Désert : recherche, contrôle et installation des mises à jour.
+source_set("apcom") {
+  sources = [
+    "update_manifest.cc",
+    "update_manifest.h",
+    "update_service.cc",
+    "update_service.h",
+    "version_updater_apcom.cc",
+  ]
+
+  public_deps = [
+    "//base",
+    "//url",
+  ]
+
+  deps = [
+    "//chrome/browser:browser_process",
+    "//chrome/browser:primitives",
+    "//chrome/browser/devtools",
+    "//chrome/browser/headless",
+    "//chrome/browser/lifetime",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/profiles:profile_manager",
+    "//chrome/browser/ui/navigator",
+    "//chrome/browser/ui/webui/help",
+    "//chrome/common",
+    "//chrome/common/apcom",
+    "//components/infobars/core",
+    "//components/prefs",
+    "//crypto",
+    "//net",
+    "//services/network/public/cpp",
+    "//services/network/public/mojom",
+  ]
+}

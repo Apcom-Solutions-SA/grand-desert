@@ -1,0 +1,11 @@
+#!/bin/sh
+ICI="$(dirname "$(readlink -f "$0")")"
+
+# Le bac à sable demande des espaces de noms utilisateur. Certaines
+# distributions, dont Ubuntu depuis 23.10, les refusent aux AppImages.
+if [ "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns 2>/dev/null)" = 1 ]; then
+  echo "Grand-Désert : ce système restreint le bac à sable des AppImages." >&2
+  echo "Si le navigateur ne démarre pas, installez le paquet .deb." >&2
+fi
+
+exec "$ICI/opt/grand-desert/grand-desert" "$@"

@@ -1,0 +1,14 @@
+diff --git a/chrome/common/webui_url_constants.h b/chrome/common/webui_url_constants.h
+index 0ef7979f77d8c..5ae7ad35fad25 100644
+--- a/chrome/common/webui_url_constants.h
++++ b/chrome/common/webui_url_constants.h
+@@ -366,6 +366,9 @@ inline constexpr char kChromeUIVersionURL[] = "chrome://version/";
+ inline constexpr char16_t kChromeUIVersionURL16[] = u"chrome://version/";
+ inline constexpr char kChromeUIWebRtcLogsHost[] = "webrtc-logs";
+ inline constexpr char kChromeUIWebuiGalleryHost[] = "webui-gallery";
++// Grand-Désert : page Nouvel onglet « Nouvelle exploration ».
++inline constexpr char kChromeUIExplorationHost[] = "exploration";
++inline constexpr char kChromeUIExplorationURL[] = "chrome://exploration/";
+ inline constexpr char kChromeUIWebUITestHost[] = "webui-test";
+ inline constexpr char kChromeUIWebUIToolbarURL[] =
+     "chrome://webui-toolbar.top-chrome";

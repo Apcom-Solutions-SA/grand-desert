@@ -1,0 +1,10 @@
+--- a/chrome/browser/extensions/component_loader.cc
++++ b/chrome/browser/extensions/component_loader.cc
+@@ -811,7 +811,6 @@
+ 
+   AddAimEligibilityExtension();
+   AddNewTabPageExtension();
+-  AddGlicExtension();
+   AddContextualTasksExtension();
+ 
+ // http://crbug.com/41070702

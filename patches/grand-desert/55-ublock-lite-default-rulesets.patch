@@ -1,0 +1,94 @@
+--- a/chrome/browser/extensions/api/storage/managed_value_store_cache.cc
++++ b/chrome/browser/extensions/api/storage/managed_value_store_cache.cc
+@@ -14,12 +14,15 @@
+ #include "base/sequence_checker.h"
+ #include "base/task/sequenced_task_runner.h"
+ #include "base/types/expected.h"
++#include "base/values.h"
+ #include "build/chromeos_buildflags.h"
+ #include "chrome/browser/extensions/api/storage/policy_value_store.h"
+ #include "chrome/browser/policy/profile_policy_connector.h"
+ #include "chrome/browser/policy/schema_registry_service.h"
+ #include "chrome/browser/profiles/profile.h"
+ #include "chrome/common/extensions/api/storage/storage_schema_manifest_handler.h"
++#include "components/policy/core/common/policy_map.h"
++#include "components/policy/core/common/policy_types.h"
+ #include "components/policy/core/common/schema.h"
+ #include "components/policy/core/common/schema_map.h"
+ #include "components/policy/core/common/schema_registry.h"
+@@ -57,6 +60,32 @@
+ const value_store_util::ModelType kManagedModelType =
+     value_store_util::ModelType::EXTENSION;
+ 
++// Grand-Désert : réglages d'usine d'uBlock Origin Lite, servis par son API
++// officielle storage.managed. Active des listes déjà embarquées dans
++// l'extension : bandeaux cookies, fenêtres superposées, demandes de
++// notifications, paramètres de traçage dans les liens. L'extension reste
++// signée d'origine et désactivable site par site ; une politique d'entreprise
++// sur « rulesets » est prioritaire.
++constexpr char kUblockLiteId[] = "ddkjiahejlhfcafbddmgiahcphecmpfh";
++constexpr char kRulesetsKey[] = "rulesets";
++
++policy::PolicyMap WithGrandDesertDefaults(const ExtensionId& extension_id,
++                                          const policy::PolicyMap& policy) {
++  policy::PolicyMap result = policy.Clone();
++  if (extension_id == kUblockLiteId && !result.Get(kRulesetsKey)) {
++    base::ListValue rulesets;
++    rulesets.Append("+annoyances-cookies");
++    rulesets.Append("+annoyances-overlays");
++    rulesets.Append("+annoyances-notifications");
++    rulesets.Append("+adguard-spyware-url");
++    result.Set(kRulesetsKey, policy::POLICY_LEVEL_MANDATORY,
++               policy::POLICY_SCOPE_USER,
++               policy::POLICY_SOURCE_ENTERPRISE_DEFAULT,
++               base::Value(std::move(rulesets)), nullptr);
++  }
++  return result;
++}
++
+ }  // namespace
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+@@ -380,14 +409,16 @@
+ void ManagedValueStoreCache::UpdatePolicyOnBackend(
+     const ExtensionId& extension_id,
+     const policy::PolicyMap& new_policy) {
+-  if (!HasStore(extension_id) && new_policy.empty()) {
++  const policy::PolicyMap effective_policy =
++      WithGrandDesertDefaults(extension_id, new_policy);
++  if (!HasStore(extension_id) && effective_policy.empty()) {
+     // Don't create the store now if there are no policies configured for this
+     // extension. If the extension uses the storage.managed API then the store
+     // will be created at RunWithValueStoreForExtension().
+     return;
+   }
+ 
+-  GetOrCreateStore(extension_id).SetCurrentPolicy(new_policy);
++  GetOrCreateStore(extension_id).SetCurrentPolicy(effective_policy);
+ }
+ 
+ PolicyValueStore& ManagedValueStoreCache::GetOrCreateStore(
+@@ -399,6 +430,7 @@
+ 
+   // Create the store now, and serve the cached policy until the PolicyService
+   // sends updated values.
++  const bool is_new_store = !HasStore(extension_id);
+   auto store = std::make_unique<PolicyValueStore>(
+       extension_id, observer_,
+       value_store_util::CreateSettingsStore(settings_namespace::MANAGED,
+@@ -407,6 +439,15 @@
+   PolicyValueStore* raw_store = store.get();
+   store_map_[extension_id] = std::move(store);
+ 
++  // Grand-Désert : premier accès, avant toute mise à jour de politique.
++  if (is_new_store) {
++    const policy::PolicyMap defaults =
++        WithGrandDesertDefaults(extension_id, policy::PolicyMap());
++    if (!defaults.empty()) {
++      raw_store->SetCurrentPolicy(defaults);
++    }
++  }
++
+   return *raw_store;
+ }
+ 

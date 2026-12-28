@@ -1,0 +1,53 @@
+--- a/chrome/browser/themes/theme_service.cc
++++ b/chrome/browser/themes/theme_service.cc
+@@ -312,8 +312,10 @@
+ void ThemeService::RegisterProfilePrefs(
+     user_prefs::PrefRegistrySyncable* registry) {
+ #if BUILDFLAG(IS_LINUX)
++  // Grand-Désert : thème de la marque par défaut. Le thème GTK ou Qt du bureau
++  // reste disponible dans Paramètres > Apparence.
+   registry->RegisterIntegerPref(prefs::kSystemTheme,
+-                                static_cast<int>(ui::GetDefaultSystemTheme()));
++                                static_cast<int>(ui::SystemTheme::kDefault));
+ #endif
+   registry->RegisterFilePathPref(prefs::kCurrentThemePackFilename,
+                                  base::FilePath());
+--- a/chrome/browser/ui/color/linux/native_chrome_color_mixer_linux.cc
++++ b/chrome/browser/ui/color/linux/native_chrome_color_mixer_linux.cc
+@@ -102,6 +102,36 @@
+ void AddNativeChromeColorMixer(ui::ColorProvider* provider,
+                                const ui::ColorProviderKey& key) {
+   if (key.system_theme == ui::SystemTheme::kDefault) {
++    // Grand-Désert : teintes de la charte, en mode sombre hors contraste élevé.
++    // À garder identiques à native_chrome_color_mixer_win.cc.
++    if (key.color_mode == ui::ColorProviderKey::ColorMode::kDark &&
++        key.contrast_mode != ui::ColorProviderKey::ContrastMode::kHigh) {
++      ui::ColorMixer& mixer = provider->AddMixer();
++      const SkColor kGdMidnight = SkColorSetRGB(0x06, 0x0D, 0x16);  // Midnight
++      const SkColor kGdAbyss = SkColorSetRGB(0x09, 0x15, 0x22);     // Abyss
++      const SkColor kGdDeep = SkColorSetRGB(0x14, 0x2B, 0x43);      // Deep Alpine
++      const SkColor kGdMountain = SkColorSetRGB(0x24, 0x4B, 0x70);  // Mountain
++      const SkColor kGdMist = SkColorSetRGB(0xDC, 0xE7, 0xEF);      // Mist
++      const SkColor kGdSilver = SkColorSetRGB(0xB8, 0xC5, 0xD0);    // Silver
++
++      // Cadre / barre de titre.
++      mixer[ui::kColorFrameActive] = {kGdMidnight};
++      mixer[ui::kColorFrameInactive] = {kGdAbyss};
++      // Barre d'outils (et, par héritage, fond du widget avant peinture).
++      mixer[kColorToolbar] = {kGdAbyss};
++      mixer[kColorBookmarkBarBackground] = {kColorToolbar};
++      mixer[kColorToolbarText] = {kGdMist};
++      // Fonds NTP / contenu web : flash de démarrage en abysse, jamais blanc.
++      mixer[kColorNewTabPageBackground] = {kGdMidnight};
++      // Omnibox / barre d'adresse.
++      mixer[kColorToolbarBackgroundSubtleEmphasis] = {kGdDeep};
++      mixer[kColorLocationBarBackground] = {kGdDeep};
++      // Onglets.
++      mixer[kColorTabBackgroundActiveFrameActive] = {kGdMountain};
++      mixer[kColorTabBackgroundInactiveFrameActive] = {kGdAbyss};
++      mixer[kColorTabForegroundActiveFrameActive] = {kGdMist};
++      mixer[kColorTabForegroundInactiveFrameActive] = {kGdSilver};
++    }
+     return;
+   }
+ 

@@ -1,0 +1,25 @@
+diff --git a/chrome/browser/after_startup_task_utils.cc b/chrome/browser/after_startup_task_utils.cc
+index 52bfcc6e5d0a8..d7d475acca8b7 100644
+--- a/chrome/browser/after_startup_task_utils.cc
++++ b/chrome/browser/after_startup_task_utils.cc
+@@ -288,6 +288,12 @@ class StartupObserver : public performance_manager::GraphOwned,
+   // GraphOwned overrides
+   void OnPassedToGraph(performance_manager::Graph* graph) override {
+     graph->AddPageNodeObserver(this);
++    // Grand-Désert : une page qui s'anime n'est jamais au repos. Sans plafond,
++    // l'installation des extensions attendrait une minute au premier lancement.
++    max_wait_timer_.Start(
++        FROM_HERE, base::Seconds(10),
++        base::BindOnce(&StartupObserver::StopObserving, base::Unretained(this),
++                       StartupIsCompleteReason::kVisiblePageLoadingTimedOut));
+     // Track pages that were added before the observer was created.
+     for (const performance_manager::PageNode* page_node :
+          graph->GetAllPageNodes()) {
+@@ -336,6 +342,7 @@ class StartupObserver : public performance_manager::GraphOwned,
+   base::flat_set<raw_ptr<const performance_manager::PageNode>>
+       interesting_pages_;
+   base::OneShotTimer no_visible_tab_timer_;
++  base::OneShotTimer max_wait_timer_;
+ };
+ 
+ bool IsSilentStartupWithoutWindow() {

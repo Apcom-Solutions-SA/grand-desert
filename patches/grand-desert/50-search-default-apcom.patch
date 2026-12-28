@@ -1,0 +1,49 @@
+diff --git a/components/regional_capabilities/regional_capabilities_utils.cc b/components/regional_capabilities/regional_capabilities_utils.cc
+index bd10d7772208e..5dfee5529b0f1 100644
+--- a/components/regional_capabilities/regional_capabilities_utils.cc
++++ b/components/regional_capabilities/regional_capabilities_utils.cc
+@@ -216,6 +216,15 @@ std::vector<raw_ptr<const PrepopulatedEngine>> GetPrepopulatedEngines(
+     }
+   }
+ 
++  // Grand-Désert : impose le moteur souverain « Recherche apcom » en tête de
++  // liste (il devient donc le moteur par défaut) et retire DuckDuckGo, quelle
++  // que soit la région détectée.
++  std::erase_if(engines, [](const auto& engine) {
++    return engine->id == TemplateURLPrepopulateData::apcom.id ||
++           engine->id == TemplateURLPrepopulateData::duckduckgo.id;
++  });
++  engines.insert(engines.begin(), &TemplateURLPrepopulateData::apcom);
++
+   CHECK(!engines.empty()) << "Unexpected PrepopulatedEngines to be empty. "
+                              "SearchEngineListType might be invalid: "
+                           << static_cast<int>(search_engine_list_type);
+diff --git a/components/search_engines/search_engine_type.h b/components/search_engines/search_engine_type.h
+index 37f105afa97e5..02b04f0a65501 100644
+--- a/components/search_engines/search_engine_type.h
++++ b/components/search_engines/search_engine_type.h
+@@ -100,6 +100,7 @@ enum SearchEngineType {
+   SEARCH_ENGINE_STARTER_PACK_AI_MODE = 80,
+   SEARCH_ENGINE_YAHOO_JP = 81,
+   SEARCH_ENGINE_PERPLEXITY = 82,
++  SEARCH_ENGINE_APCOM = 83,  // Grand-Désert — moteur souverain Recherche apcom.
+ 
+   SEARCH_ENGINE_MAX  // Bounding value needed for UMA histogram macro.
+ };
+diff --git a/components/search_engines/template_url_prepopulate_data.cc b/components/search_engines/template_url_prepopulate_data.cc
+index a59731efaa3cd..13e8f19efb1c3 100644
+--- a/components/search_engines/template_url_prepopulate_data.cc
++++ b/components/search_engines/template_url_prepopulate_data.cc
+@@ -354,8 +354,11 @@ std::unique_ptr<TemplateURLData> GetPrepopulatedFallbackSearch(
+     PrefService& prefs,
+     const std::vector<raw_ptr<const PrepopulatedEngine>>&
+         regional_prepopulated_engines) {
++  // Grand-Désert : le moteur par défaut est « Recherche apcom » (souverain),
++  // pas Google. apcom est toujours présent et en tête de la liste régionale
++  // (cf. regional_capabilities::GetPrepopulatedEngines).
+   return FindPrepopulatedEngineInternal(prefs, regional_prepopulated_engines,
+-                                        google.id,
++                                        apcom.id,
+                                         /*use_first_as_fallback=*/true);
+ }
+ 

@@ -1,0 +1,39 @@
+--- a/chrome/browser/ui/webui/settings/settings_localized_strings_provider.cc
++++ b/chrome/browser/ui/webui/settings/settings_localized_strings_provider.cc
+@@ -14,6 +14,7 @@
+ #include "base/i18n/number_formatting.h"
+ #include "base/json/json_writer.h"
+ #include "base/strings/escape.h"
++#include "base/strings/strcat.h"
+ #include "base/strings/string_number_conversions.h"
+ #include "base/strings/utf_string_conversions.h"
+ #include "build/branding_buildflags.h"
+@@ -68,6 +69,7 @@
+ #include "chrome/browser/ui/webui/settings/settings_utils.h"
+ #include "chrome/browser/ui/webui/settings/shared_settings_localized_strings_provider.h"
+ #include "chrome/browser/ui/webui/version/version_ui.h"
++#include "chrome/common/apcom/grand_desert_version.h"
+ #include "chrome/common/channel_info.h"
+ #include "chrome/common/chrome_features.h"
+ #include "chrome/common/chrome_switches.h"
+@@ -119,6 +121,7 @@
+ #include "components/sync/service/sync_service_utils.h"
+ #include "components/sync/service/sync_user_settings.h"
+ #include "components/translate/core/common/translate_features.h"
++#include "components/version_info/version_info.h"
+ #include "components/wallet/core/browser/walletable_permission_utils.h"
+ #include "components/wallet/core/common/wallet_features.h"
+ #include "components/web_distiller/core/web_distiller_features.h"
+@@ -362,7 +365,11 @@
+       l10n_util::GetStringUTF16(IDS_SETTINGS_UPGRADE_UP_TO_DATE));
+ #endif
+ 
+-  std::u16string browser_version = VersionUI::GetAnnotatedVersionStringForUi();
++  // Grand-Désert : version du produit, puis celle de Chromium. Le détail du
++  // build reste dans chrome://version.
++  std::u16string browser_version = base::StrCat(
++      {u"Version ", kGrandDesertVersion, u" (Chromium ",
++       base::ASCIIToUTF16(version_info::GetVersionNumber()), u")"});
+ 
+   html_source->AddString("aboutBrowserVersion", browser_version);
+   html_source->AddString(

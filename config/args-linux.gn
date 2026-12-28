@@ -1,0 +1,21 @@
+
+# --- Linux : complète config/args.gn ---
+target_cpu = "x64"
+symbol_level = 0
+blink_symbol_level = 0
+v8_symbol_level = 0
+is_clang = true
+clang_use_chrome_plugins = false
+fatal_linker_warnings = false
+blink_enable_generated_code_formatting = false
+use_sysroot = true              # Debian 11 : fonctionne sur les distributions plus récentes
+use_vaapi = true                # décodage vidéo matériel
+rtc_use_pipewire = true         # partage d'écran sous Wayland
+use_kerberos = false
+use_system_libffi = false
+v8_use_metagen = false
+exclude_unwind_tables = true
+rust_crubit_root = "//third_party/rust-toolchain/crubit/"
+added_rust_stdlib_libs = ["addr2line", "adler2", "gimli", "miniz_oxide"]
+# Sous Windows, mini_installer réclame les extensions. Ici, personne.
+root_extra_deps = [ "//chrome/browser/extensions/default_extensions" ]

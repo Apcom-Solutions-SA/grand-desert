@@ -1,0 +1,10 @@
+// Copyright 2026 apcom solutions SA
+// Grand-Désert : sommet et méandre, tracé de branding/icons/favicon.svg.
+
+CANVAS_DIMENSIONS, 16,
+STROKE, 1.8,
+MOVE_TO, 1.73, 12.14,
+LINE_TO, 5.76, 3.86,
+LINE_TO, 8.45, 8.11,
+CUBIC_TO, 9.46, 9.68, 10.24, 8.9, 11.36, 9.68,
+CUBIC_TO, 12.26, 10.35, 12.93, 9.57, 14.27, 11.47

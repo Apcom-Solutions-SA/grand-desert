@@ -1,0 +1,11 @@
+# Ce dépôt ne versionne QUE la recette de tuning.
+# Rien de Chromium, aucun binaire de build.
+*.log
+*.tmp
+/out/
+/_local/
+
+# Secret de build : jeton du « gate » grand-desert.ch (JAMAIS versionné).
+# Injecté dans l'arg gn grand_desert_search_token au gn gen (voir build.ps1).
+*.local
+config/apcom-search-token.local

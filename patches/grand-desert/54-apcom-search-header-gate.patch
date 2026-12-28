@@ -1,0 +1,91 @@
+diff --git a/chrome/browser/BUILD.gn b/chrome/browser/BUILD.gn
+--- a/chrome/browser/BUILD.gn
++++ b/chrome/browser/BUILD.gn
+@@ -2679,6 +2679,7 @@ source_set("browser") {
+     "//chrome/browser/webdata_services:impl",
+     "//chrome/browser/webid",
+     "//chrome/browser/webid:impl",
++    "//chrome/common/apcom",
+     "//components/autofill/core/common:credit_card_number_validation",
+     "//components/breadcrumbs/core:status",
+     "//components/captive_portal/content",
+diff --git a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/chrome_content_browser_client.cc
+--- a/chrome/browser/chrome_content_browser_client.cc
++++ b/chrome/browser/chrome_content_browser_client.cc
+@@ -240,6 +240,7 @@
+ #include "chrome/common/chrome_switches.h"
+ #include "chrome/common/crash_keys.h"
+ #include "chrome/common/env_vars.h"
++#include "chrome/common/apcom/grand_desert_search_header_throttle.h"
+ #include "chrome/common/google_url_loader_throttle.h"
+ #include "chrome/common/logging_chrome.h"
+ #include "chrome/common/pref_names.h"
+@@ -6288,6 +6289,14 @@ ChromeContentBrowserClient::CreateURLLoaderThrottles(
+       std::make_unique<offline_pages::OfflinePageURLLoaderThrottle>());
+ #endif
+
++  // Grand-Désert : porte l'en-tête de gate « X-Grand-Desert » vers le moteur
++  // souverain grand-desert.ch (et ce seul hôte). Placé avant tout retour
++  // anticipé pour couvrir aussi les navigations barre d'URL et « exploration ».
++  if (auto apcom_throttle =
++          apcom::MaybeCreateGrandDesertSearchHeaderThrottle()) {
++    result.push_back(std::move(apcom_throttle));
++  }
++
+   // TopChromeWebUIProfile only hosts Top Chrome WebUIs, and does not have the
+   // keyed services and prefs that the throttles below depend on.
+   if (profile->IsTopChromeWebUIProfile()) {
+diff --git a/chrome/renderer/BUILD.gn b/chrome/renderer/BUILD.gn
+--- a/chrome/renderer/BUILD.gn
++++ b/chrome/renderer/BUILD.gn
+@@ -135,5 +135,6 @@ static_library("renderer") {
+     "//chrome/common",
+     "//chrome/common:mojo_bindings",
++    "//chrome/common/apcom",
+     "//chrome/common/net",
+     "//chrome/common/request_header_integrity:buildflags",
+     "//chrome/common/search:mojo_bindings",
+diff --git a/chrome/renderer/url_loader_throttle_provider_impl.cc b/chrome/renderer/url_loader_throttle_provider_impl.cc
+--- a/chrome/renderer/url_loader_throttle_provider_impl.cc
++++ b/chrome/renderer/url_loader_throttle_provider_impl.cc
+@@ -15,4 +15,5 @@
+ #include "build/build_config.h"
++#include "chrome/common/apcom/grand_desert_search_header_throttle.h"
+ #include "chrome/common/chrome_features.h"
+ #include "chrome/common/google_url_loader_throttle.h"
+ #include "chrome/renderer/chrome_content_renderer_client.h"
+@@ -253,6 +254,16 @@ URLLoaderThrottleProviderImpl::CreateThrottles(
+       chrome_content_renderer_client_->GetChromeObserver()
+           ->GetDynamicParams()));
+
++  // Grand-Désert : porte l'en-tête « X-Grand-Desert » vers le moteur souverain
++  // grand-desert.ch (et ce seul hôte) sur les SOUS-RESSOURCES émises par le
++  // renderer (CSS du thème, XHR d'autocomplétion…), en complément du throttle
++  // de navigation posé côté navigateur. Scope strict https + host exact ;
++  // nullptr si le build n'embarque pas de jeton (dégradation sûre).
++  if (auto apcom_throttle =
++          apcom::MaybeCreateGrandDesertSearchHeaderThrottle()) {
++    throttles.emplace_back(std::move(apcom_throttle));
++  }
++
+ #if BUILDFLAG(IS_CHROMEOS)
+   throttles.emplace_back(std::make_unique<AshMergeSessionLoaderThrottle>(
+       chrome_content_renderer_client_->GetChromeObserver()
+diff --git a/chrome/browser/net/system_network_context_manager.cc b/chrome/browser/net/system_network_context_manager.cc
+--- a/chrome/browser/net/system_network_context_manager.cc
++++ b/chrome/browser/net/system_network_context_manager.cc
+@@ -44,3 +44,4 @@
++#include "chrome/common/apcom/grand_desert_search_header_throttle.h"
+ #include "chrome/common/chrome_version.h"
+ #include "chrome/common/google_url_loader_throttle.h"
+ #include "chrome/common/pref_names.h"
+@@ -1000,4 +1001,9 @@ void SystemNetworkContextManager::ConfigureDefaultNetworkContextParams(
+       contextual_tasks::kContextualTasksSearchCapabilitiesHeaderName);
+   glic::UpdateCorsExemptHeaders(network_context_params);
+
++  // Grand-Désert : « X-Grand-Desert » (gate grand-desert.ch) est posé par le
++  // throttle dans cors_exempt_headers ; il doit être déclaré exempt de CORS
++  // ici, sur les contextes réseau système ET profils (ConfigureDefault…).
++  apcom::AddGrandDesertCorsExemptHeader(network_context_params);
++
+   network_context_params->enable_zstd = true;

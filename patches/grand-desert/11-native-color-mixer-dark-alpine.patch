@@ -1,0 +1,41 @@
+diff --git a/chrome/browser/ui/color/win/native_chrome_color_mixer_win.cc b/chrome/browser/ui/color/win/native_chrome_color_mixer_win.cc
+index 697d33f5abdc6..b7959880d47de 100644
+--- a/chrome/browser/ui/color/win/native_chrome_color_mixer_win.cc
++++ b/chrome/browser/ui/color/win/native_chrome_color_mixer_win.cc
+@@ -346,4 +346,36 @@ void AddNativeChromeColorMixer(ui::ColorProvider* provider,
+   } else {
+     AddNativeNonHighContrastColors(mixer, key);
+   }
++
++  // Grand-Désert : identité « Dark Alpine ». On épingle les grandes surfaces
++  // structurelles aux teintes exactes de la charte, en mode sombre uniquement
++  // et hors contraste élevé (le mode clair et l'accessibilité restent standard).
++  // Les accents, focus et textes dérivés proviennent du seed Glacier (#438AB8).
++  if (key.color_mode == ui::ColorProviderKey::ColorMode::kDark &&
++      key.contrast_mode != ui::ColorProviderKey::ContrastMode::kHigh) {
++    const SkColor kGdMidnight = SkColorSetRGB(0x06, 0x0D, 0x16);  // Midnight
++    const SkColor kGdAbyss = SkColorSetRGB(0x09, 0x15, 0x22);     // Abyss
++    const SkColor kGdDeep = SkColorSetRGB(0x14, 0x2B, 0x43);      // Deep Alpine
++    const SkColor kGdMountain = SkColorSetRGB(0x24, 0x4B, 0x70);  // Mountain
++    const SkColor kGdMist = SkColorSetRGB(0xDC, 0xE7, 0xEF);      // Mist
++    const SkColor kGdSilver = SkColorSetRGB(0xB8, 0xC5, 0xD0);    // Silver
++
++    // Cadre / barre de titre.
++    mixer[ui::kColorFrameActive] = {kGdMidnight};
++    mixer[ui::kColorFrameInactive] = {kGdAbyss};
++    // Barre d'outils (et, par héritage, fond du widget avant peinture).
++    mixer[kColorToolbar] = {kGdAbyss};
++    mixer[kColorBookmarkBarBackground] = {kColorToolbar};
++    mixer[kColorToolbarText] = {kGdMist};
++    // Fonds NTP / contenu web : flash de démarrage en abysse, jamais blanc.
++    mixer[kColorNewTabPageBackground] = {kGdMidnight};
++    // Omnibox / barre d'adresse.
++    mixer[kColorToolbarBackgroundSubtleEmphasis] = {kGdDeep};
++    mixer[kColorLocationBarBackground] = {kGdDeep};
++    // Onglets.
++    mixer[kColorTabBackgroundActiveFrameActive] = {kGdMountain};
++    mixer[kColorTabBackgroundInactiveFrameActive] = {kGdAbyss};
++    mixer[kColorTabForegroundActiveFrameActive] = {kGdMist};
++    mixer[kColorTabForegroundInactiveFrameActive] = {kGdSilver};
++  }
+ }

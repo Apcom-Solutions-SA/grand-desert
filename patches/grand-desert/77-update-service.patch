@@ -1,0 +1,222 @@
+--- a/chrome/browser/BUILD.gn
++++ b/chrome/browser/BUILD.gn
+@@ -2217,6 +2217,7 @@
+     ":browser_features",
+     ":buildflags",
+     "//chrome/browser/accessibility/accessibility_prefs",
++    "//chrome/browser/apcom",
+     "//chrome/browser/browsing_data",
+     "//chrome/browser/download",
+     "//chrome/browser/enterprise/connectors/reporting:impl",
+--- a/chrome/browser/chrome_browser_main.cc
++++ b/chrome/browser/chrome_browser_main.cc
+@@ -32,6 +32,7 @@
+ #include "build/build_config.h"
+ #include "chrome/browser/active_use_util.h"
+ #include "chrome/browser/after_startup_task_utils.h"
++#include "chrome/browser/apcom/update_service.h"
+ #include "chrome/browser/browser_features.h"
+ #include "chrome/browser/browser_process.h"
+ #include "chrome/browser/browser_process_impl.h"
+@@ -1805,6 +1806,7 @@
+   }
+ #endif
+   AfterStartupTaskUtils::BeginMonitoringStartupCompletion();
++  apcom::UpdateService::Get()->Start();
+ }
+ 
+ int ChromeBrowserMainParts::PreMainMessageLoopRunImpl() {
+--- a/chrome/browser/extensions/api/settings_private/prefs_util.cc
++++ b/chrome/browser/extensions/api/settings_private/prefs_util.cc
+@@ -12,6 +12,7 @@
+ #include "build/build_config.h"
+ #include "build/chromeos_buildflags.h"
+ #include "chrome/browser/accessibility/tree_fixing/pref_names.h"
++#include "chrome/browser/apcom/update_service.h"
+ #include "chrome/browser/autofill/generated_find_and_fill_with_gemini_pref.h"
+ #include "chrome/browser/browser_process.h"
+ #include "chrome/browser/browser_process_platform_part.h"
+@@ -221,6 +222,9 @@
+   }
+   s_allowlist = new PrefsUtil::TypedPrefMap();
+ 
++  // Grand-Désert
++  (*s_allowlist)[apcom::kUpdateEnabledPref] = settings_api::PrefType::kBoolean;
++
+   // Miscellaneous
+   (*s_allowlist)[::embedder_support::kAlternateErrorPagesEnabled] =
+       settings_api::PrefType::kBoolean;
+--- a/chrome/browser/prefs/browser_prefs.cc
++++ b/chrome/browser/prefs/browser_prefs.cc
+@@ -23,6 +23,7 @@
+ #include "chrome/browser/about_flags.h"
+ #include "chrome/browser/accessibility/accessibility_labels_service.h"
+ #include "chrome/browser/accessibility/invert_bubble_prefs.h"
++#include "chrome/browser/apcom/update_service.h"
+ #include "chrome/browser/accessibility/page_colors_controller.h"
+ #include "chrome/browser/accessibility/prefers_default_scrollbar_styles_prefs.h"
+ #include "chrome/browser/browser_process_impl.h"
+@@ -1786,6 +1787,7 @@
+   accessibility::AccessibilityPrefsController::RegisterLocalStatePrefs(
+       registry);
+ #endif
++  apcom::UpdateService::RegisterLocalStatePrefs(registry);
+   autofill::prefs::RegisterLocalStatePrefs(registry);
+   breadcrumbs::RegisterPrefs(registry);
+   browser_shutdown::RegisterPrefs(registry);
+--- a/chrome/browser/resources/settings/about_page/about_page.html.ts
++++ b/chrome/browser/resources/settings/about_page/about_page.html.ts
+@@ -52,7 +52,15 @@
+       </span>
+ </if>
+       <div class="secondary">$i18n{aboutBrowserVersion}</div>
++      <div id="updateMessage" role="status" aria-live="polite">
++        ${this.currentUpdateStatusEvent_?.message}
++      </div>
+     </div>
++    <cr-button id="advanceUpdate" class="action-button"
++        ?hidden="${!this.currentUpdateStatusEvent_?.version}"
++        @click="${this.onAdvanceUpdateClick_}">
++      ${this.currentUpdateStatusEvent_?.version}
++    </cr-button>
+ <if expr="not is_chromeos">
+     <div class="separator" ?hidden="${!this.showButtonContainer_}"></div>
+     <span id="buttonContainer" ?hidden="${!this.showButtonContainer_}">
+@@ -63,6 +71,11 @@
+     </span>
+ </if>
+   </div>
++  <settings-toggle-button id="updateEnabled" class="hr"
++      pref-key="apcom.update.enabled" label="Rechercher les mises à jour"
++      sub-label="Une fois par jour, sur grand-desert.ch. Aucun identifiant envoyé."
++      @settings-boolean-control-change="${this.onUpdateEnabledSettingsBooleanControlChange_}">
++  </settings-toggle-button>
+ <if expr="_google_chrome and is_macosx">
+   ${!this.promoteUpdaterStatus_.hidden ? html`
+     <div id="promoteUpdater" class="cr-row ${this.getPromoteUpdaterClass_()}"
+--- a/chrome/browser/resources/settings/about_page/about_page.ts
++++ b/chrome/browser/resources/settings/about_page/about_page.ts
+@@ -10,6 +10,7 @@
+ // <if expr="not is_chromeos">
+ import '../relaunch_confirmation_dialog.js';
+ // </if>
++import '../controls/settings_toggle_button.js';
+ import '../settings_page/settings_section.js';
+ import 'chrome://resources/cr_elements/cr_button/cr_button.js';
+ import 'chrome://resources/cr_elements/cr_icon_button/cr_icon_button.js';
+@@ -98,7 +99,7 @@
+     };
+   }
+ 
+-  private accessor currentUpdateStatusEvent_: UpdateStatusChangedEvent|null = {
++  protected accessor currentUpdateStatusEvent_: UpdateStatusChangedEvent|null = {
+     message: '',
+     progress: 0,
+     status: UpdateStatus.DISABLED,
+@@ -222,6 +223,14 @@
+     // Stop the propagation of events, so that clicking on links inside
+     // actionable items won't trigger action.
+     event.stopPropagation();
++  }
++
++  protected onAdvanceUpdateClick_() {
++    this.aboutBrowserProxy_.advanceUpdate();
++  }
++
++  protected onUpdateEnabledSettingsBooleanControlChange_() {
++    this.aboutBrowserProxy_.refreshUpdateStatus();
+   }
+ 
+   protected onHelpClick_() {
+--- a/chrome/browser/resources/settings/about_page/about_page_browser_proxy.ts
++++ b/chrome/browser/resources/settings/about_page/about_page_browser_proxy.ts
+@@ -56,6 +56,9 @@
+    */
+   refreshUpdateStatus(): void;
+ 
++  /** Télécharge, puis installe la mise à jour annoncée. */
++  advanceUpdate(): void;
++
+   /** Opens the help page. */
+   openHelpPage(): void;
+ 
+@@ -84,6 +87,10 @@
+     chrome.send('refreshUpdateStatus');
+   }
+ 
++  advanceUpdate() {
++    chrome.send('advanceUpdate');
++  }
++
+   // <if expr="_google_chrome and is_macosx">
+   promoteUpdater() {
+     chrome.send('promoteUpdater');
+--- a/chrome/browser/ui/webui/help/BUILD.gn
++++ b/chrome/browser/ui/webui/help/BUILD.gn
+@@ -65,13 +65,7 @@
+         "//ui/base",
+         "//ui/gfx",
+       ]
+-    } else {
+-      sources = [ "version_updater_basic.cc" ]
+     }
+-  }
+-
+-  if (is_linux) {
+-    sources = [ "version_updater_basic.cc" ]
+   }
+ }
+ 
+--- a/chrome/browser/ui/webui/settings/about_handler.cc
++++ b/chrome/browser/ui/webui/settings/about_handler.cc
+@@ -24,6 +24,7 @@
+ #include "base/task/thread_pool.h"
+ #include "base/time/default_clock.h"
+ #include "build/build_config.h"
++#include "chrome/browser/apcom/update_service.h"
+ #include "chrome/browser/browser_process.h"
+ #include "chrome/browser/chrome_content_browser_client.h"
+ #include "chrome/browser/enterprise/browser_management/management_service_factory.h"
+@@ -314,6 +315,9 @@
+   web_ui()->RegisterMessageCallback(
+       "openHelpPage", base::BindRepeating(&AboutHandler::HandleOpenHelpPage,
+                                           base::Unretained(this)));
++  web_ui()->RegisterMessageCallback(
++      "advanceUpdate", base::BindRepeating(&AboutHandler::HandleAdvanceUpdate,
++                                           base::Unretained(this)));
+ #if BUILDFLAG(IS_CHROMEOS)
+   web_ui()->RegisterMessageCallback(
+       "openDiagnostics",
+@@ -519,6 +523,10 @@
+                              feedback::kFeedbackSourceMdSettingsAboutPage);
+ }
+ 
++void AboutHandler::HandleAdvanceUpdate(const base::ListValue& args) {
++  apcom::UpdateService::Get()->Advance();
++}
++
+ void AboutHandler::HandleOpenHelpPage(const base::ListValue& args) {
+   CHECK(args.empty(), base::NotFatalUntil::M162);
+   BrowserWindowInterface* browser =
+--- a/chrome/browser/ui/webui/settings/about_handler.h
++++ b/chrome/browser/ui/webui/settings/about_handler.h
+@@ -80,6 +80,9 @@
+   // Opens the help page. |args| must be empty.
+   void HandleOpenHelpPage(const base::ListValue& args);
+ 
++  // Grand-Désert : télécharge, puis installe la mise à jour annoncée.
++  void HandleAdvanceUpdate(const base::ListValue& args);
++
+ #if BUILDFLAG(IS_CHROMEOS)
+   // Checks if ReleaseNotes is enabled.
+   void HandleGetEnabledReleaseNotes(const base::ListValue& args);
+--- a/components/infobars/core/infobar_delegate.h
++++ b/components/infobars/core/infobar_delegate.h
+@@ -218,6 +218,7 @@
+     FORMS_AI_PRIVATE_INFERENCE_INFOBAR_DELEGATE_IOS = 138,
+     PASSWORD_SAVED_INFOBAR_DELEGATE_IOS = 139,
+     CONTEXTUAL_CUE_INFOBAR_DELEGATE_IOS = 140,
++    GRAND_DESERT_UPDATE_INFOBAR_DELEGATE = 141,
+   };
+   // LINT.ThenChange(//tools/metrics/histograms/metadata/browser/enums.xml:InfoBarIdentifier)
+ 

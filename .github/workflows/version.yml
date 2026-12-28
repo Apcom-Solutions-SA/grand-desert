@@ -1,0 +1,111 @@
+name: version publiée
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Version à vérifier
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+
+jobs:
+  signature:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.TAG }}
+      - name: Contrôler la signature d'apcom
+        run: |
+          gh release download "$TAG" --dir telechargement --pattern 'SHA256SUMS.txt*'
+          ssh-keygen -Y verify -f packaging/update/apcom.pub -I apcom -n file \
+            -s telechargement/SHA256SUMS.txt.sig < telechargement/SHA256SUMS.txt
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.TAG }}
+      - name: Télécharger
+        run: |
+          gh release download $env:TAG --dir telechargement --pattern '*.exe' --pattern SHA256SUMS.txt
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Contrôler l'empreinte
+        working-directory: telechargement
+        run: |
+          $fichier = Get-Item *-windows-x64.exe
+          $attendu = (Select-String -Path SHA256SUMS.txt -SimpleMatch $fichier.Name).Line.Substring(0, 64)
+          $obtenu = (Get-FileHash $fichier -Algorithm SHA256).Hash
+          if ($obtenu -ne $attendu) { throw "Empreinte différente : $obtenu" }
+          "INSTALLATEUR=$($fichier.FullName)" >> $env:GITHUB_ENV
+      - name: Installer
+        run: |
+          $p = Start-Process $env:INSTALLATEUR -ArgumentList '/S' -Wait -PassThru
+          if ($p.ExitCode) { throw "Code $($p.ExitCode)" }
+      - name: Vérifier le navigateur et les extensions
+        run: node packaging/verifier-installation.mjs
+      - name: Désinstaller
+        run: |
+          $dossier = "$env:LOCALAPPDATA\GrandDesert\Application"
+          $setup = Get-ChildItem "$dossier\*\Installer\setup.exe" | Select-Object -First 1
+          $p = Start-Process $setup.FullName -ArgumentList '--uninstall --force-uninstall' -Wait -PassThru
+          if ($p.ExitCode -ne 19) { throw "Code $($p.ExitCode)" }
+          if (Test-Path "$dossier\chrome.exe") { throw 'chrome.exe est encore présent' }
+
+  deb:
+    strategy:
+      fail-fast: false
+      matrix:
+        systeme: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.systeme }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.TAG }}
+      - name: Télécharger et contrôler l'empreinte
+        run: |
+          gh release download "$TAG" --dir telechargement --pattern '*.deb' --pattern SHA256SUMS.txt
+          cd telechargement && sha256sum --check --strict --ignore-missing SHA256SUMS.txt
+      - name: Installer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ./telechargement/*.deb
+      - name: Vérifier le navigateur et les extensions
+        run: xvfb-run -a node packaging/verifier-installation.mjs
+      - name: Désinstaller
+        run: |
+          sudo apt-get purge -y grand-desert
+          test ! -e /opt/grand-desert
+          test ! -e /etc/apparmor.d/grand-desert
+
+  appimage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.TAG }}
+      - name: Télécharger et contrôler l'empreinte
+        run: |
+          gh release download "$TAG" --dir telechargement --pattern '*.AppImage' --pattern SHA256SUMS.txt
+          cd telechargement && sha256sum --check --strict --ignore-missing SHA256SUMS.txt
+          chmod +x ./*.AppImage
+      - name: Autoriser le bac à sable des AppImages
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Vérifier le navigateur et les extensions
+        run: xvfb-run -a node packaging/verifier-installation.mjs "$(readlink -f telechargement/*.AppImage)"

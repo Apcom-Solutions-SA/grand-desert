@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nouvelle exploration</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="exploration.css">
+</head>
+<body>
+  <!-- Fond vivant : scène canvas (ciel, étoiles mouvantes, aurores, crêtes
+       alpines générées, grille désert). Plusieurs ambiances tirées au sort à
+       chaque ouverture d'onglet. Décoratif, derrière le contenu. -->
+  <canvas id="gd-sky" class="sky" aria-hidden="true"></canvas>
+
+  <main class="stage">
+    <section class="logo">
+      <svg class="symbol" viewBox="0 0 56 40" role="img" aria-label="Grand-Désert">
+        <defs>
+          <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8BB9D7"/>
+            <stop offset="0.55" stop-color="#438AB8"/>
+            <stop offset="1" stop-color="#2E6E9B"/>
+          </linearGradient>
+        </defs>
+        <path d="M4 28 L19 7 L26 18 C29 22 31 22 34 20 C37.5 17.5 40 25 44 23 C47 21.6 49 24 52 28"
+              fill="none" stroke="url(#gd)" stroke-width="3.4"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h1 class="wordmark">Grand<span class="hy">-</span>Désert</h1>
+      <p class="signature">Tracer sa propre voie</p>
+    </section>
+
+    <!-- Recherche souveraine : soumet directement à grand-desert.ch (GET ?q=). -->
+    <form class="searchbox" method="get" action="https://grand-desert.ch/search"
+          role="search" autocomplete="off">
+      <svg class="s-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="M21 21l-4.3-4.3"></path>
+      </svg>
+      <input class="s-input" type="search" name="q" autofocus
+             placeholder="Rechercher avec Grand-Désert"
+             aria-label="Rechercher avec Grand-Désert">
+    </form>
+  </main>
+  <script type="module" src="exploration.js"></script>
+</body>
+</html>

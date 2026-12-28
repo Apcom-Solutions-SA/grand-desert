@@ -1,0 +1,12 @@
+diff --git a/chrome/browser/resources/BUILD.gn b/chrome/browser/resources/BUILD.gn
+index 51c10fac386b8..b5d3ed0961f74 100644
+--- a/chrome/browser/resources/BUILD.gn
++++ b/chrome/browser/resources/BUILD.gn
+@@ -75,6 +75,7 @@ group("resources") {
+       "downloads:resources",
+       "drive_picker_host:resources",
+       "drive_picker_host/untrusted:resources",
++      "exploration:resources",
+       "feedback:resources",
+       "gaia_auth_host:resources",
+       "glic/selection_overlay:resources",

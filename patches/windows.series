@@ -1,0 +1,26 @@
+# Grand-Désert — sous-ensemble Windows d'ungoogled, retenu pour le volet A (overlay de-googling).
+# Politique : on garde (a) les compile-fixes rendus nécessaires par les patches core, et
+# (b) le de-googling pur. On ECARTE tout patch specifique a la toolchain alternative d'ungoogled
+# (LLVM 23 / rust nightly / gn bootstrap / typescript / clang-format) car on compile avec la
+# outils de compilation amont, et on ECARTE windows-disable-encryption (régression sécurité en entreprise).
+# Chemins relatifs à C:\cr\ungoogled-win\patches\
+#
+# --- (a) compile-fixes imposés par les patches core ---
+ungoogled-chromium/windows/windows-fix-building-without-safebrowsing.patch
+ungoogled-chromium/windows/windows-fix-remove-unused-preferences-fields.patch
+# --- (b) de-googling pur, bas risque ---
+ungoogled-chromium/windows/windows-disable-rlz.patch
+ungoogled-chromium/windows/windows-disable-event-log.patch
+#
+# DIFFÉRÉS (ajoutés seulement si une erreur de build les réclame) :
+#   windows-fix-command-ids, windows-fix-missing-includes, windows-fix-rc,
+#   windows-fix-rc-terminating-error, windows-fix-licenses-gn-path, windows-fix-python,
+#   windows-disable-reorder-fix-linking
+# ÉCARTÉS (toolchain LLVM/rust) : windows-no-unknown-warnings, windows-fix-clang-format-exe,
+#   windows-disable-clang-version-check, windows-fix-building-with-rust, windows-fix-complex-builtins,
+#   windows-fix-unsupported-llvm-flags
+# ÉCARTÉS (autres) : windows-disable-encryption (sécurité), windows-compile-mini-installer (pas de
+#   mini_installer en build rapide), windows-disable-win-build-output, windows-disable-rcpy,
+#   windows-disable-download-warning-prompt (changement d'UX non souhaité)
+# NON APPLICABLES (dry-run FAIL) : windows-fix-building-gn, windows-fix-typescript-lib-dom,
+#   windows-disable-machine-id

@@ -1,0 +1,17 @@
+--- a/extensions/browser/extension_registrar.cc
++++ b/extensions/browser/extension_registrar.cc
+@@ -562,8 +562,14 @@ base::flat_set<int> ExtensionRegistrar::GetDisableReasonsOnInstalled(
+     // the initial install if it is supposed to be, and this allows us to turn
+     // this on for other platforms without disabling already-installed
+     // extensions.
++    // Grand-Désert : une extension préinstallée PAR L'ÉDITEUR (marquée
++    // « installée par défaut » par notre fournisseur embarqué, p. ex. Proton
++    // Pass) est de confiance et n'est pas soumise à l'avertissement
++    // d'installation externe. Les sideloads tiers (registre, etc.) restent
++    // soumis au prompt de sécurité.
+     if (extension->GetType() != Manifest::Type::kHostedApp &&
+         Manifest::IsExternalLocation(extension->location()) &&
++        !extension->was_installed_by_default() &&
+         !extension_prefs_->IsExternalExtensionAcknowledged(extension->id()) &&
+         !is_update_from_same_type) {
+       return {disable_reason::DISABLE_EXTERNAL_EXTENSION};

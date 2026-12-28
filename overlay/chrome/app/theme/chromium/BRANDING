@@ -1,0 +1,10 @@
+COMPANY_FULLNAME=apcom solutions SA
+COMPANY_SHORTNAME=apcom
+PRODUCT_FULLNAME=GrandDesert
+PRODUCT_SHORTNAME=GrandDesert
+PRODUCT_INSTALLER_FULLNAME=GrandDesert Installer
+PRODUCT_INSTALLER_SHORTNAME=GrandDesert Installer
+COPYRIGHT=Copyright @LASTCHANGE_YEAR@ apcom solutions SA. All rights reserved.
+MAC_BUNDLE_ID=ch.apcom.granddesert
+MAC_CREATOR_CODE=Cr24
+MAC_TEAM_ID=

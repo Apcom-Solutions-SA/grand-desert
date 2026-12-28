@@ -1,0 +1,36 @@
+# Grand-Désert — args de build apcom (base: Chromium 159.0.8154.112)
+# Validés au premier `gn gen` ; un arg inconnu de cette version sera retiré.
+
+# --- Distribution ---
+is_debug = false
+is_official_build = true        # build optimisé, destiné à être distribué
+is_component_build = false      # binaire unique (pas une myriade de DLL)
+symbol_level = 1
+chrome_pgo_phase = 0            # pas de PGO (profils non téléchargés en local)
+
+# --- Codecs propriétaires (H.264 / AAC) : visio, YouTube, Teams... ---
+proprietary_codecs = true
+ffmpeg_branding = "Chrome"
+
+# --- Dégooglisation (niveau GN ; le strip complet viendra des patches) ---
+# Clés vides => services en ligne de l'amont inopérants.
+google_api_key = ""
+google_default_client_id = ""
+google_default_client_secret = ""
+safe_browsing_mode = 0          # 0 = Safe Browsing désactivé
+enable_reporting = false        # pas de remontée de rapports
+enable_hangout_services_extension = false
+enable_widevine = false         # pas de module de vidéo protégée
+# Ces deux flags DOIVENT rester alignés sur la config de validation (args-fast.gn) :
+# les patches ungoogled neutralisent mDNS/service-discovery en partant du principe
+# que ENABLE_SERVICE_DISCOVERY est faux. Les laisser à vrai casse la compilation
+# (dns_sd_registry.cc référence un membre retiré par le patch).
+enable_mdns = false             # pas de découverte mDNS/Cast locale
+enable_remoting = false         # pas de bureau à distance
+
+# --- Divers ---
+# UA laissé par défaut (identique à Chrome) : aucun override ici.
+disable_fieldtrial_testing_config = true   # pas de field trials de test
+# Nos patches/overlay et le socle de-googling émettent des warnings bénins ;
+# un build de distribution ne doit pas échouer dessus.
+treat_warnings_as_errors = false

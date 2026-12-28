@@ -1,0 +1,69 @@
+--- a/base/version_info/nix/version_extra_utils.cc
++++ b/base/version_info/nix/version_extra_utils.cc
+@@ -40,7 +40,7 @@
+ #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
+   static constexpr std::string_view kAppName = "com.google.Chrome";
+ #else
+-  static constexpr std::string_view kAppName = "org.chromium.Chromium";
++  static constexpr std::string_view kAppName = "ch.apcom.GrandDesert";
+ #endif
+ 
+   std::string_view suffix;
+@@ -65,7 +65,7 @@
+ #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
+   static constexpr std::string_view kSessionNamePrefix = "chrome";
+ #else
+-  static constexpr std::string_view kSessionNamePrefix = "chromium";
++  static constexpr std::string_view kSessionNamePrefix = "grand_desert";
+ #endif
+ 
+   std::string_view suffix;
+@@ -116,7 +116,7 @@
+   if (!name.empty()) {
+     return name;
+   }
+-  return "chromium-browser.desktop";
++  return "grand-desert.desktop";
+ #endif
+ }
+ 
+--- a/chrome/browser/shell_integration_linux.cc
++++ b/chrome/browser/shell_integration_linux.cc
+@@ -587,7 +587,7 @@
+ #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
+   return "google-chrome";
+ #else  // BUILDFLAG(CHROMIUM_BRANDING)
+-  return "chromium-browser";
++  return "grand-desert";
+ #endif
+ }
+ 
+@@ -1119,7 +1119,7 @@
+       return "google-chrome";
+   }
+ #else
+-  return "chromium";
++  return "grand-desert";
+ #endif
+ }
+ 
+--- a/chrome/common/chrome_paths_linux.cc
++++ b/chrome/common/chrome_paths_linux.cc
+@@ -66,7 +66,7 @@
+ //     otherwise $XDG_CONFIG_HOME if set
+ //     otherwise ~/.config
+ //   and <product> is:
+-//     "chromium" for Chromium
++//     "grand-desert" for Grand-Désert
+ //     "google-chrome" for stable channel official build
+ //     "google-chrome-beta" for beta channel official build
+ //     "google-chrome-unstable" for dev channel official build
+@@ -96,7 +96,7 @@
+ #elif BUILDFLAG(GOOGLE_CHROME_BRANDING)
+   std::string data_dir_basename = "google-chrome";
+ #else
+-  std::string data_dir_basename = "chromium";
++  std::string data_dir_basename = "grand-desert";
+ #endif
+   // LINT.ThenChange(//chrome/installer/linux/snap/build.py:ConfigDirName)
+   *result = config_dir.Append(data_dir_basename + GetChannelSuffixForDataDir());

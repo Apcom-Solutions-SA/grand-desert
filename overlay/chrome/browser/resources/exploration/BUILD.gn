@@ -1,0 +1,27 @@
+# Copyright 2026 The Chromium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//ui/webui/resources/tools/build_webui.gni")
+
+assert(!is_android)
+
+# Grand-Désert — ressources de la page Nouvel onglet (chrome://exploration).
+# Page purement statique (HTML + CSS + polices OFL + favicon), aucune
+# dépendance TypeScript ni Mojo.
+build_webui("build") {
+  grd_prefix = "exploration"
+
+  # Polices (Inter + IBM Plex Mono, OFL) embarquées en base64 dans exploration.css ;
+  # aucun fichier binaire ici (build_webui ne préprocesse en binaire que jpg/png/svg).
+  # Le CSS est servi tel quel (référencé par <link>) -> dans static_files, pas css_files.
+  static_files = [
+    "exploration.html",
+    "exploration.css",
+    "favicon.svg",
+  ]
+
+  # Un seul script (navigation souveraine du champ central). Satisfait aussi
+  # l'exigence de build_webui d'avoir au moins une entrée TS/CSS/Mojo.
+  ts_files = [ "exploration.ts" ]
+}

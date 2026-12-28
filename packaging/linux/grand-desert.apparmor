@@ -1,0 +1,10 @@
+# Ubuntu 23.10 et suivants réservent les espaces de noms utilisateur aux
+# programmes déclarés. Le bac à sable de Chromium en dépend.
+abi <abi/4.0>,
+include <tunables/global>
+
+profile grand-desert /opt/grand-desert/grand-desert flags=(unconfined) {
+  userns,
+
+  include if exists <local/grand-desert>
+}

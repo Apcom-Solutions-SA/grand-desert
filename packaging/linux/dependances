@@ -1,0 +1,7 @@
+# Dépendances que l'analyse des binaires ne voit pas.
+ca-certificates
+fonts-liberation
+libgtk-3-0 (>= 3.9.10) | libgtk-4-1
+libnss3 (>= 2:3.35)
+libvulkan1
+xdg-utils (>= 1.0.2)

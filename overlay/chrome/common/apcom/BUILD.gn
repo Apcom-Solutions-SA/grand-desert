@@ -1,0 +1,50 @@
+# Copyright 2026 apcom solutions SA
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+#
+# Grand-Désert — « gate par jeton du navigateur » pour le moteur souverain
+# grand-desert.ch. Isolé dans son propre source_set pour que le secret de
+# build (le jeton) ne soit compilé QUE dans cette petite cible. Placé dans
+# chrome/common pour être partagé par le navigateur (navigations) et le
+# renderer (sous-ressources), comme google_url_loader_throttle.
+
+declare_args() {
+  # Jeton du « gate » grand-desert.ch, injecté à la génération (gn gen) depuis un
+  # fichier LOCAL non versionné (voir scripts/build.ps1). Vide par défaut :
+  # sans jeton, le throttle n'ajoute aucun en-tête (dégradation sûre vers la
+  # page brandée « Accès réservé »). Ne JAMAIS inscrire le jeton ici.
+  grand_desert_search_token = ""
+
+  # Mises à jour : fichier signé, début des adresses admises, clé publique
+  # d'apcom. Ne changer ces valeurs que pour un essai local.
+  grand_desert_update_url = "https://grand-desert.ch/maj/stable.json"
+  grand_desert_release_url =
+      "https://github.com/Apcom-Solutions-SA/grand-desert/releases/"
+  grand_desert_update_key = "YgDQL09FKeP5l1FgI0P2U+bwpSNkoGGeU8m5lTFnFPw="
+}
+
+source_set("apcom") {
+  sources = [
+    "grand_desert_search_header_throttle.cc",
+    "grand_desert_search_header_throttle.h",
+    "grand_desert_version.h",
+    "update_config.cc",
+    "update_config.h",
+  ]
+
+  defines = [
+    "GRAND_DESERT_SEARCH_TOKEN=\"$grand_desert_search_token\"",
+    "GRAND_DESERT_UPDATE_URL=\"$grand_desert_update_url\"",
+    "GRAND_DESERT_RELEASE_URL=\"$grand_desert_release_url\"",
+    "GRAND_DESERT_UPDATE_KEY=\"$grand_desert_update_key\"",
+  ]
+
+  deps = [
+    "//base",
+    "//net",
+    "//services/network/public/cpp",
+    "//services/network/public/mojom",
+    "//third_party/blink/public/common",
+    "//url",
+  ]
+}

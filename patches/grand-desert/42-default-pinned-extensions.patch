@@ -1,0 +1,38 @@
+diff --git a/extensions/browser/extension_prefs.cc b/extensions/browser/extension_prefs.cc
+index bee775affc2ed..36db1fb78d4d7 100644
+--- a/extensions/browser/extension_prefs.cc
++++ b/extensions/browser/extension_prefs.cc
+@@ -1523,8 +1523,17 @@ bool ExtensionPrefs::IsExtensionDisabled(const ExtensionId& id) const {
+ 
+ ExtensionIdList ExtensionPrefs::GetPinnedExtensions() const {
+   ExtensionIdList id_list_out;
+-  GetUserExtensionPrefIntoContainer(pref_names::kPinnedExtensions,
+-                                    &id_list_out);
++  // Grand-Désert: read the effective pref value (registered default included)
++  // instead of only the user-set value, so the default-pinned extensions
++  // (Proton Pass, uBlock Origin Lite) appear on the toolbar on a fresh
++  // profile. As soon as the user pins or unpins anything, a user value is
++  // written and transparently overrides the default here.
++  const base::ListValue& list = prefs_->GetList(pref_names::kPinnedExtensions);
++  for (const base::Value& entry : list) {
++    if (entry.is_string()) {
++      id_list_out.push_back(entry.GetString());
++    }
++  }
+   return id_list_out;
+ }
+ 
+@@ -2299,7 +2308,13 @@ void ExtensionPrefs::RegisterLocalStatePrefs(PrefRegistrySimple* registry) {
+ void ExtensionPrefs::RegisterProfilePrefs(
+     user_prefs::PrefRegistrySyncable* registry) {
+   registry->RegisterDictionaryPref(pref_names::kExtensions);
++  // Grand-Désert : Proton Pass et uBlock Origin Lite épinglés à la barre
++  // d'outils par défaut (les IDs non encore installés sont simplement ignorés).
++  base::ListValue pinned_defaults;
++  pinned_defaults.Append("ghmbeldphafepmbegfdlkpapadhbakde");  // Proton Pass
++  pinned_defaults.Append("ddkjiahejlhfcafbddmgiahcphecmpfh");  // uBlock Origin Lite
+   registry->RegisterListPref(pref_names::kPinnedExtensions,
++                             std::move(pinned_defaults),
+                              user_prefs::PrefRegistrySyncable::SYNCABLE_PREF);
+   registry->RegisterListPref(pref_names::kDeletedComponentExtensions);
+   registry->RegisterDictionaryPref(kExtensionsBlocklistUpdate);

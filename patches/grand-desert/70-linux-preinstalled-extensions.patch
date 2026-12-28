@@ -1,0 +1,27 @@
+--- a/chrome/browser/extensions/external_provider_impl.cc
++++ b/chrome/browser/extensions/external_provider_impl.cc
+@@ -920,7 +920,13 @@
+             nullptr),
+         profile, ManifestLocation::kExternalPref,
+         ManifestLocation::kExternalPrefDownload,
++#if BUILDFLAG(IS_LINUX)
++        // Grand-Désert : ce dossier est celui de l'application. Ses extensions
++        // sont livrées par l'éditeur, comme sous Windows.
++        Extension::WAS_INSTALLED_BY_DEFAULT));
++#else
+         bundled_extension_creation_flags));
++#endif
+ 
+     // Define a per-user source of external extensions.
+ #if BUILDFLAG(IS_MAC) || ((BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)) && \
+--- a/chrome/common/chrome_paths.cc
++++ b/chrome/common/chrome_paths.cc
+@@ -59,7 +59,7 @@
+ #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
+     FILE_PATH_LITERAL("/usr/share/google-chrome/extensions");
+ #else
+-    FILE_PATH_LITERAL("/usr/share/chromium/extensions");
++    FILE_PATH_LITERAL("/usr/share/grand-desert/extensions");
+ #endif  // BUILDFLAG(GOOGLE_CHROME_BRANDING)
+ 
+ #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)

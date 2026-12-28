@@ -1,0 +1,681 @@
+--- a/chrome/app/resources/chromium_strings_fr.xtb
++++ b/chrome/app/resources/chromium_strings_fr.xtb
+@@ -897,4 +897,596 @@ Chromium ne peut pas récupérer vos paramètres.</translation>
+ <translation id="985602178874221306">Auteurs de Chromium</translation>
+ <translation id="989970834842471429">Sélectionnez le texte ou l'image à rechercher</translation>
+ <translation id="992780518932311116">Pour que Chromium puisse utiliser votre position, autorisez-le à y accéder dans les <ph name="BEGIN_LINK" />paramètres système<ph name="END_LINK" /></translation>
++<translation id="3887348604377073509">Votre Grand-Désert</translation>
++<translation id="8997655128991907861">Grand-Désert est un navigateur Web qui exécute les pages Web et les applications à une vitesse fulgurante. Il est rapide, stable et simple d'utilisation. Naviguez sur le Web en toute sécurité tout en bénéficiant de la protection offerte par Grand-Désert contre les logiciels malveillants et de phishing.</translation>
++<translation id="773853330165357974">Bienvenue dans Grand-Désert, une nouvelle fenêtre du navigateur a été ouverte</translation>
++<translation id="4416402494552056342">Bienvenue dans Grand-Désert</translation>
++<translation id="4401975400883619814">Conditions d'utilisation supplémentaires de Grand-Désert</translation>
++<translation id="5632963067994274066">Logo Grand-Désert Enterprise</translation>
++<translation id="2307568730240799319">Gestionnaire de tâches – Grand-Désert</translation>
++<translation id="830877419443167979">Aidez-nous à améliorer Grand-Désert en nous envoyant des rapports d'erreur et des <ph name="UMA_LINK" />.</translation>
++<translation id="1214269297249669482">Vous avez atteint la limite de <ph name="BOOKMARK_LIMIT" /> favoris de Grand-Désert. Par conséquent, certains de vos favoris n'ont pas encore été enregistrés dans votre compte Google.
++
++Vous ne pourrez pas enregistrer de nouveaux favoris dans votre compte tant que vous n'en aurez pas supprimé. Si vous vous déconnectez maintenant, les favoris non enregistrés seront supprimés.</translation>
++<translation id="8127831946258437092">Conséquences de cette action :
++          <ph name="LINE_BREAKS" />
++            • La page de démarrage, la page "Nouvel onglet", le moteur de recherche et les onglets épinglés seront réinitialisés
++            <ph name="LINE_BREAK" />
++            • Les extensions seront désactivées
++            <ph name="LINE_BREAK" />
++            • Les cookies et les autres données de sites temporaires seront supprimés
++            <ph name="LINE_BREAK" />
++            • Les raccourcis Grand-Désert seront réinitialisés
++            <ph name="LINE_BREAKS" />
++            Les favoris, l'historique et les mots de passe enregistrés ne seront pas affectés.</translation>
++<translation id="9050372668085017662"><ph name="PAGE_TITLE" /> – Grand-Désert</translation>
++<translation id="6387429722242243239">Grand-Désert – <ph name="PAGE_TITLE" /></translation>
++<translation id="4556716562737337268"><ph name="PAGE_TITLE" /> - Connexion au réseau - Grand-Désert</translation>
++<translation id="40731491650007510">Grand-Désert - Connexion au réseau - <ph name="PAGE_TITLE" /></translation>
++<translation id="6965164151017269387"><ph name="PAGE_TITLE" /> – Grand-Désert Bêta</translation>
++<translation id="8511463121211652883"><ph name="PAGE_TITLE" /> – Grand-Désert pour les développeurs</translation>
++<translation id="3718547658667856583"><ph name="PAGE_TITLE" /> – Grand-Désert Canary</translation>
++<translation id="1089893725341062514">Vous devez disposer de macOS 13 ou version ultérieure pour recevoir les futures mises à jour de Grand-Désert. macOS 12 est installé sur cet ordinateur.</translation>
++<translation id="601172345131440625">Grand-Désert risque de ne pas fonctionner correctement, car la compatibilité n'est plus assurée sur Windows XP et Windows Vista</translation>
++<translation id="2597863401997097605">Pour recevoir les futures mises à jour de Grand-Désert, vous devez disposer de Windows 10 ou d'une version ultérieure. Cet ordinateur utilise Windows 7.</translation>
++<translation id="7337405698040009393">Pour recevoir les futures mises à jour de Grand-Désert, vous devez disposer de Windows 10 ou d'une version ultérieure. Cet ordinateur utilise Windows 8.</translation>
++<translation id="3096117971886091618">Pour recevoir les futures mises à jour de Grand-Désert, vous devez disposer de Windows 10 ou d'une version ultérieure. Cet ordinateur utilise Windows 8.1.</translation>
++<translation id="3975093555166201735">Pour recevoir les futures mises à jour de Grand-Désert, vous devez disposer de Windows 10 version 1809 ou d'une version ultérieure. Cet ordinateur utilise une ancienne version de Windows 10.</translation>
++<translation id="6366407207236508868">Grand-Désert risque de ne pas fonctionner correctement, car la compatibilité n'est plus assurée sur cette distribution Linux.</translation>
++<translation id="208300880757615465">Grand-Désert ne répond pas. Voulez-vous le relancer maintenant ?</translation>
++<translation id="6869125763232415035">Impossible de démarrer Grand-Désert, car un problème est survenu lors de l'ouverture de votre profil. Essayez de redémarrer Grand-Désert.</translation>
++<translation id="7252492877641089535">Vérifiez si vous êtes bien connecté à Grand-Désert sur votre <ph name="TARGET_DEVICE_NAME" />, puis procédez de nouveau à l'envoi.</translation>
++<translation id="8726114946527481965">Veuillez fermer toutes les fenêtres de Grand-Désert, puis réessayer.</translation>
++<translation id="4313457198065760781">Voulez-vous vraiment désinstaller Grand-Désert ?</translation>
++<translation id="4667233411883114316">Désinstaller Grand-Désert</translation>
++<translation id="6646656826340640079">Définir Grand-Désert en tant que navigateur par défaut</translation>
++<translation id="7247902986808613744">Grand-Désert n'est plus votre navigateur par défaut. Définir Grand-Désert comme navigateur par défaut ?</translation>
++<translation id="1783661767865184354">Définir Grand-Désert comme navigateur par défaut</translation>
++<translation id="7475565501793434314">Synchronisez parfaitement vos mots de passe, vos favoris et votre historique sur tous vos appareils en définissant Grand-Désert comme navigateur par défaut.</translation>
++<translation id="6487175663765812949">Cliquez sur <ph name="BEGIN_BOLD" />Oui<ph name="END_BOLD" /> dans la notification Windows pour épingler Grand-Désert à la barre des tâches et y accéder rapidement.</translation>
++<translation id="3789544667925619653">Laisser Grand-Désert s'exécuter en arrière-plan</translation>
++<translation id="438776575905998226">Laisser Grand-Désert s'exécuter en arrière-plan</translation>
++<translation id="889195892012444490">Désactiver l'exécution de Grand-Désert en arrière-plan pour les applis</translation>
++<translation id="2648688153919231115">Désactiver l'exécution de Grand-Désert en arrière-plan pour les applis</translation>
++<translation id="320336315933411371">Grand-Désert ne peut ni lire, ni écrire dans son répertoire de données :
++
++<ph name="USER_DATA_DIRECTORY" /></translation>
++<translation id="7194735244621206938">Votre profil ne peut pas être utilisé, car il provient d'une version plus récente de Grand-Désert.
++
++Certaines fonctionnalités seront peut-être indisponibles. Veuillez spécifier un autre répertoire de profil ou utiliser une version plus récente de Grand-Désert.</translation>
++<translation id="8873989140216645620">Le fichier des préférences est corrompu ou n'est pas valide. 
++
++Grand-Désert ne peut pas récupérer vos paramètres.</translation>
++<translation id="2861620942604652865">Ouvrir <ph name="URL" /> dans un nouvel onglet dans Grand-Désert.</translation>
++<translation id="3856651559864555244">Grand-Désert vous indique si vos mots de passe ont été piratés</translation>
++<translation id="8764094971656544954">Grand-Désert tente <ph name="AUTHENTICATION_PURPOSE" /></translation>
++<translation id="5459038466788562503">Grand-Désert tente d'afficher les mots de passe. Pour autoriser cette action, saisissez votre mot de passe Windows.</translation>
++<translation id="9006219854867517592">Grand-Désert tente de copier les mots de passe. Saisissez votre mot de passe Windows pour autoriser cette opération.</translation>
++<translation id="6072946418305825749">Grand-Désert tente de modifier les mots de passe. Saisissez votre mot de passe Windows pour autoriser cette opération.</translation>
++<translation id="4132957069119871802">Grand-Désert veut exporter vos mots de passe. Pour autoriser cette action, saisissez votre mot de passe Windows.</translation>
++<translation id="3549481310819251369">Grand-Désert souhaite supprimer les données du Gestionnaire de mots de passe. Saisissez votre mot de passe Windows pour autoriser l'opération.</translation>
++<translation id="8114494411793054748">Grand-Désert tente de remplacer les mots de passe existants. Saisissez votre mot de passe Windows pour autoriser l'opération.</translation>
++<translation id="4092218427777734482">Cet ordinateur dispose déjà d'une version plus récente de Grand-Désert. Si le logiciel ne fonctionne pas, veuillez le désinstaller, puis réessayer.</translation>
++<translation id="4978648258694722647">Échec de l'installation suite à une erreur non spécifiée. Si Grand-Désert est en cours d'exécution, veuillez le fermer, puis réessayer.</translation>
++<translation id="7131703385090324033">Impossible d'installer la même version de Grand-Désert que celle qui est en cours d'exécution. Veuillez fermer Grand-Désert, puis réessayer.</translation>
++<translation id="2387754551696260168">Grand-Désert requiert Windows 10 version 1809 ou ultérieure.</translation>
++<translation id="3095421035394598197">Une erreur du système d'exploitation s'est produite pendant l'installation. Veuillez télécharger Grand-Désert à nouveau.</translation>
++<translation id="7736638187658412197">Une autre opération est en cours dans Grand-Désert. Veuillez réessayer plus tard.</translation>
++<translation id="2100890485959362244">Échec de la décompression de l'archive par le programme d'installation. Veuillez télécharger Grand-Désert à nouveau.</translation>
++<translation id="7170085167234014414">L'archive du programme d'installation est corrompue ou n'est pas valide. Veuillez télécharger Grand-Désert à nouveau.</translation>
++<translation id="1330292241037041512">Grand-Désert est déjà installé pour tous les utilisateurs de votre ordinateur.</translation>
++<translation id="6297998947527415676">Importer les mots de passe dans Grand-Désert</translation>
++<translation id="7573278724216925926">Exporter les mots de passe depuis Grand-Désert</translation>
++<translation id="4279284951216045428">Épinglez Grand-Désert à la barre des tâches pour y accéder rapidement à tout moment</translation>
++<translation id="8545680858046631493">Épingler Grand-Désert</translation>
++<translation id="699092302900880282">Gardez Grand-Désert dans votre Dock pour y accéder rapidement à tout moment</translation>
++<translation id="537766329666902319">Grand-Désert n'est pas votre navigateur par défaut</translation>
++<translation id="4967639247171590325">Définissez Grand-Désert comme navigateur par défaut et épinglez-le à la barre des tâches</translation>
++<translation id="358914705495000493">Synchronisez parfaitement vos mots de passe, vos favoris et votre historique sur tous vos appareils. Accédez facilement aux fonctionnalités que vous connaissez et appréciez en définissant Grand-Désert comme navigateur par défaut.</translation>
++<translation id="5106622577227347191">Synchronisez parfaitement vos mots de passe, vos favoris et votre historique sur tous vos appareils. Accédez facilement aux fonctionnalités que vous connaissez et appréciez en définissant Grand-Désert comme navigateur par défaut. Grand-Désert sera épinglé à la barre des tâches pour un accès rapide.</translation>
++<translation id="4669692750599980346">Accédez facilement aux fonctionnalités que vous connaissez, appréciez et auxquelles vous faites confiance en définissant Grand-Désert comme navigateur par défaut.</translation>
++<translation id="134366398112712250">Grand-Désert est désormais votre navigateur par défaut</translation>
++<translation id="5376883316571774417">1. Cliquez sur <ph name="BUTTON_LABEL" /> ci-dessous
++2. Cliquez sur <ph name="BUTTON_2" /> dans les paramètres Windows
++3. Cliquez sur <ph name="BUTTON_3" /> dans la notification Windows pour épingler Grand-Désert à la barre des tâches et y accéder rapidement</translation>
++<translation id="723752829724683221">Définir Grand-Désert comme visionneuse de PDF par défaut</translation>
++<translation id="8234790424369703082">Consultez un aperçu rapide de ce document et posez des questions avec Gemini dans Grand-Désert</translation>
++<translation id="1052888632298310662">Partagez ce document avec Gemini dans Grand-Désert pour obtenir un aperçu rapide et poser des questions complémentaires</translation>
++<translation id="5629671145477189520">Cliquer sur le bouton Résumer pour partager ce document avec Gemini dans Grand-Désert afin d'obtenir un aperçu rapide et de poser des questions complémentaires</translation>
++<translation id="8226227070000856879">Les extensions, les applications et les thèmes provenant de sources inconnues risquent d'endommager votre appareil. Grand-Désert recommande de les installer uniquement à partir du <ph name="IDS_EXTENSION_WEB_STORE_TITLE" /></translation>
++<translation id="2155819751476852686">Découvrez pourquoi Grand-Désert bloque certains téléchargements</translation>
++<translation id="5848983429821558433">Ce fichier est peut-être dangereux<ph name="LINE_BREAK" />Si vous fournissez le mot de passe, Grand-Désert peut vérifier ce téléchargement. Des infos sur le fichier sont envoyées à la navigation sécurisée Google, mais son contenu et le mot de passe restent sur votre appareil.</translation>
++<translation id="4678231844688490256">Ajout à Grand-Désert en cours…</translation>
++<translation id="3077277730835502168">Grand-Désert a bloqué <ph name="FILE_NAME" />, car ce fichier peut être dangereux.</translation>
++<translation id="2107115260951977434">Grand-Désert a bloqué ce fichier, car ce dernier est dangereux.</translation>
++<translation id="5624244774257350070">Grand-Désert a bloqué <ph name="FILE_NAME" />, car ce fichier est dangereux.</translation>
++<translation id="779181043940496099">Grand-Désert recommande d'analyser ce fichier, car il est peut-être dangereux.</translation>
++<translation id="7622366837366475005">Grand-Désert a bloqué ce téléchargement, car ce type de fichier n'est pas souvent téléchargé et peut être dangereux</translation>
++<translation id="5494929258100014664">Grand-Désert a bloqué ce téléchargement, car le fichier est dangereux</translation>
++<translation id="8001926980164042365">Grand-Désert a bloqué ce téléchargement, car le fichier peut compromettre vos comptes personnels et de réseaux sociaux</translation>
++<translation id="4198220776414502584">Grand-Désert a bloqué ce téléchargement, car le fichier n'est pas souvent téléchargé et peut être dangereux</translation>
++<translation id="3834451604917250320">Grand-Désert a bloqué ce téléchargement, car le fichier d'archive contient d'autres fichiers susceptibles de dissimuler un logiciel malveillant</translation>
++<translation id="3129241443561633819">Grand-Désert a bloqué ce téléchargement, car le fichier est trompeur et risque d'apporter des modifications inattendues à votre appareil</translation>
++<translation id="3850164464619254246">Grand-Désert a bloqué ce téléchargement, car le site n'utilise pas une connexion sécurisée et le fichier a peut-être été altéré</translation>
++<translation id="4802245366837578454">Grand-Désert a bloqué ce téléchargement, car vous avez désactivé la navigation sécurisée et le fichier ne peut pas être validé</translation>
++<translation id="3641886197417482893">Découvrez pourquoi Grand-Désert bloque certains fichiers</translation>
++<translation id="2960298340329216714">Découvrir pourquoi Grand-Désert bloque certains fichiers, s'ouvre dans un nouvel onglet</translation>
++<translation id="119868095302927334">Quitter Grand-Désert quand même ?</translation>
++<translation id="9108161752127817316">Quitter Grand-Désert quand même ?</translation>
++<translation id="2611909887435676082">Grand-Désert est exécuté en mode arrière-plan</translation>
++<translation id="184887044259954465">Les clés API Google sont manquantes. Certaines fonctionnalités de Grand-Désert vont être désactivées.</translation>
++<translation id="7848693017646786184">L'extension <ph name="EXTENSION_NAME" /> a été ajoutée à Grand-Désert</translation>
++<translation id="267216297210365485">Pour gérer vos extensions, cliquez sur "Extensions" dans le menu principal de Grand-Désert.</translation>
++<translation id="8624433205375215781">Supprimer également les données de Grand-Désert (<ph name="URL" />) ?</translation>
++<translation id="7580169436637592423">Grand-Désert a détecté que <ph name="EXTENSION_NAME" /> contient un logiciel malveillant</translation>
++<translation id="987643493546904806">Grand-Désert a détecté que ces éléments contiennent des logiciels malveillants :</translation>
++<translation id="3812971264727765693">Grand-Désert vous recommande de la supprimer. <ph name="BEGIN_LINK" />En savoir plus sur les extensions prises en charge<ph name="END_LINK" /></translation>
++<translation id="2411554287884056198">{NUM_EXTENSIONS,plural, =1{Grand-Désert vous recommande de la supprimer. <ph name="BEGIN_LINK" />En savoir plus sur les extensions prises en charge<ph name="END_LINK" />}one{Grand-Désert vous recommande de la supprimer. <ph name="BEGIN_LINK" />En savoir plus sur les extensions prises en charge<ph name="END_LINK" />}other{Grand-Désert vous recommande de les supprimer <ph name="BEGIN_LINK" />En savoir plus sur les extensions prises en charge<ph name="END_LINK" />}}</translation>
++<translation id="5733244936416845157">Retirer <ph name="EXTENSION_NAME" /> de Grand-Désert</translation>
++<translation id="8151745147932625249">Les extensions sont des modules complémentaires qui vous permettent de personnaliser Grand-Désert, que ce soit pour vous organiser ou pour simplifier vos tâches quotidiennes.</translation>
++<translation id="5299157601081458948">Cette extension contient un logiciel malveillant et n'est pas sécurisée. Supprimez-la de Grand-Désert pour qu'elle ne puisse plus voir ni modifier vos données (y compris vos informations personnelles) sur les sites que vous consultez.</translation>
++<translation id="7683585590954574196">Cette extension ne respecte pas les règles du Chrome Web Store et peut présenter des risques. Supprimez-la de Grand-Désert pour qu'elle ne puisse plus voir ni modifier vos données (y compris vos informations personnelles) sur les sites que vous consultez.</translation>
++<translation id="4741793270703085221">Cette extension peut présenter des risques, car son développeur a annulé sa publication. Supprimez-la de Grand-Désert pour qu'elle ne puisse plus voir ni modifier vos données (y compris vos informations personnelles) sur les sites que vous consultez.</translation>
++<translation id="3275613461894338575">Grand-Désert vous recommande d'examiner cette extension</translation>
++<translation id="3315597082623699688">Grand-Désert ne peut pas déterminer l'origine de cette extension, et elle est peut-être dangereuse. Supprimez-la de Grand-Désert pour qu'elle ne puisse plus voir ni modifier vos données (y compris vos informations personnelles) sur les sites que vous consultez.</translation>
++<translation id="5614585623174692601">Activée • Grand-Désert ne peut pas vérifier d'où vient cette extension</translation>
++<translation id="5407972719821694345">Désactivée • Grand-Désert ne peut pas vérifier d'où vient cette extension</translation>
++<translation id="4606241712689532357">Cette extension n'a pas publié de pratiques en matière de confidentialité, comme la façon dont elle collecte et utilise les données. Grand-Désert vous recommande de la supprimer.</translation>
++<translation id="4276935408448764377">{NUM_EXTENSIONS,plural, =1{Grand-Désert vous recommande de la supprimer}one{Grand-Désert vous recommande de la supprimer}other{Grand-Désert vous recommande de les supprimer}}</translation>
++<translation id="792259019938174018">Autoriser l'extension à afficher les demandes d'accès dans la barre d'outils Grand-Désert</translation>
++<translation id="5985020013749979329">Avertissement : Grand-Désert ne peut pas empêcher les extensions d'enregistrer l'historique de votre navigation. Pour désactiver cette extension en mode navigation privée, désélectionnez cette option.</translation>
++<translation id="682357094347139075">Avertissement : Grand-Désert ne peut pas empêcher les extensions d'enregistrer votre historique de navigation. Pour désactiver cette extension en mode isolé, désélectionnez cette option.</translation>
++<translation id="8637713391763253256">Supprimer de Grand-Désert</translation>
++<translation id="6827249205787784770">Dans Grand-Désert</translation>
++<translation id="235111989686561878">Les modifications apportées à ce paramètre seront appliquées quand Grand-Désert redémarrera.</translation>
++<translation id="148753312123171500">Afin de rendre Chrome plus sûr, nous avons désactivé certaines extensions qui ne sont pas répertoriées sur le <ph name="IDS_EXTENSION_WEB_STORE_TITLE" /> et qui ont pu être ajoutées à votre insu.</translation>
++<translation id="5162642935924343180">Afin de rendre Grand-Désert plus sûr, nous avons désactivé l'extension suivante qui n'est pas répertoriée sur le <ph name="IDS_EXTENSION_WEB_STORE_TITLE" /> et qui a pu être ajoutée à votre insu.</translation>
++<translation id="5045325518327925471">Personnaliser et contrôler Grand-Désert</translation>
++<translation id="721513316971488138">Personnalisez et contrôlez Grand-Désert. Une mise à jour est disponible.</translation>
++<translation id="6533836989896865601">Personnalisez et contrôlez Grand-Désert. Une action de votre part est requise. Cliquez pour en savoir plus.</translation>
++<translation id="3996772376483308211">&amp;Ouvrir dans Grand-Désert</translation>
++<translation id="8514135140470717226">À propos de &amp;Grand-Désert</translation>
++<translation id="6269321073540744674">Relancer et mettre à jour &amp;Grand-Désert</translation>
++<translation id="5363836659685974730">Relancer et mettre à jour &amp;Grand-Désert</translation>
++<translation id="8183215191350375618">Grand-Désert Helper</translation>
++<translation id="2136241552173367994">P&amp;ersonnaliser Grand-Désert</translation>
++<translation id="6293905107136184412">Autres profils Grand-Désert</translation>
++<translation id="4783299041232050136">&amp;Gérer les profils Grand-Désert</translation>
++<translation id="4529862825630387393">Synchroniser et personnaliser Grand-Désert sur vos appareils</translation>
++<translation id="4778460573628469865">Vous étiez connecté à Grand-Désert en tant que <ph name="USER_EMAIL_ADDRESS" />. Veuillez utiliser le même compte pour vous reconnecter.</translation>
++<translation id="1367922445461589058">Un utilisateur s'est récemment connecté à Grand-Désert sur cet ordinateur en tant que <ph name="ACCOUNT_EMAIL_LAST" />. Veuillez créer un autre utilisateur Grand-Désert pour séparer vos informations.</translation>
++<translation id="7226560641517350604">Reprenez là où vous en étiez : Grand-Désert a restauré les onglets de votre dernière session. Vous pouvez désactiver cette option dans les</translation>
++<translation id="8456868821222192539">Reprenez là où vous en étiez : Grand-Désert restaure vos onglets à chaque redémarrage. Pour désactiver cette option, accédez aux</translation>
++<translation id="4610312496682863180">Reprenez là où vous en étiez : Grand-Désert peut restaurer vos onglets à chaque redémarrage. Pour activer cette option, accédez aux</translation>
++<translation id="2693124100711346173">Votre organisation exige que vous vous connectiez à Grand-Désert</translation>
++<translation id="8658484785651463479">Vous pouvez continuer à discuter en Mode IA sans changer d'onglet. Pour commencer, connectez-vous à Grand-Désert. Vous pourrez également accéder à vos mots de passe et à d'autres données sur tous vos appareils.</translation>
++<translation id="5720572507873668426">Associer vos données Grand-Désert à ce compte ?</translation>
++<translation id="3972561575435293597">Vous vous connectez avec un compte géré et donnez le contrôle de votre profil Grand-Désert à son administrateur. Vos données Grand-Désert, telles que les applications, les favoris, l'historique, les mots de passe et les autres paramètres, vont être définitivement associées à <ph name="USER_NAME" />. Vous pouvez supprimer ces données via le tableau de bord des comptes Google, mais vous ne pouvez pas les associer à un autre compte. <ph name="LEARN_MORE" /></translation>
++<translation id="5390068941384697538">Vous vous connectez avec un compte géré et donnez le contrôle de votre profil Grand-Désert à son administrateur. Vos données Grand-Désert, telles que les applications, les favoris, l'historique, les mots de passe et les autres paramètres, vont être définitivement associées à <ph name="USER_NAME" />. Vous pouvez supprimer ces données via le tableau de bord des comptes Google, mais vous ne pouvez pas les associer à un autre compte. Vous pouvez éventuellement créer un nouveau profil pour maintenir vos données Grand-Désert séparées. <ph name="LEARN_MORE" /></translation>
++<translation id="2187198922752142816">Votre organisation (<ph name="MANAGER" />) exige que vous vous connectiez à Grand-Désert</translation>
++<translation id="5527440954459986732">Se connecter à Grand-Désert ?</translation>
++<translation id="3568685361292659031">Votre organisation gère Grand-Désert</translation>
++<translation id="8220578209418898995"><ph name="MANAGER" /> gère Grand-Désert</translation>
++<translation id="6834162893782158699">Plusieurs organisations gèrent Grand-Désert</translation>
++<translation id="3487355511901208244">Pour continuer, connectez-vous à Grand-Désert en tant que <ph name="EMAIL" />. Cela permet de vérifier que vous avez bien les règles de votre organisation.</translation>
++<translation id="4150464355785763614">L'extension <ph name="EXTENSION_NAME" /> vous demande de vous connecter à Grand-Désert</translation>
++<translation id="3251470502207400456">Pour utiliser cette extension en tant que <ph name="USER_EMAIL_ADDRESS" />, connectez-vous à Grand-Désert.</translation>
++<translation id="4286309673052686380">Une extension vous demande de vous connecter à Grand-Désert</translation>
++<translation id="5839236710893861061">Votre administrateur système a configuré Grand-Désert pour que <ph name="TARGET_URL_HOSTNAME" /> s'ouvre dans un autre navigateur.</translation>
++<translation id="6469807526703695287">Votre administrateur système a configuré Grand-Désert de sorte que <ph name="ALTERNATIVE_BROWSER_NAME" /> s'ouvre pour accéder à <ph name="TARGET_URL_HOSTNAME" />.</translation>
++<translation id="255184723886739377">Personnaliser Grand-Désert</translation>
++<translation id="4641308150303103529">Personnalisez Grand-Désert</translation>
++<translation id="719668561997883397">Rétablir la version par défaut de Grand-Désert</translation>
++<translation id="7241622762375467775">Personnalisez Grand-Désert pour donner un nouveau look à votre navigateur</translation>
++<translation id="7665614211543446281">Téléchargez Grand-Désert sur votre téléphone</translation>
++<translation id="4034438403509237366">Téléchargez l'appli Grand-Désert pour enregistrer des mots de passe où que vous soyez</translation>
++<translation id="1318086008518588779">Personnalisez Grand-Désert pour lui donner une nouvelle apparence</translation>
++<translation id="177051253633500020">Cliquez sur le bouton "Personnaliser Grand-Désert" sur la page "Nouvel onglet" pour donner une nouvelle apparence à Grand-Désert</translation>
++<translation id="3128854814350512142"><ph name="USER_EMAIL_ADDRESS" /> utilisait Grand-Désert précédemment</translation>
++<translation id="4664299946946403994">Personnaliser Grand-Désert</translation>
++<translation id="8756315056438261769">Utiliser Grand-Désert sans compte</translation>
++<translation id="6290257899073663536">Se connecter à Grand-Désert ?</translation>
++<translation id="8799796752733995730">Personnalisez Grand-Désert</translation>
++<translation id="2669992604603725448">Utiliser Grand-Désert sans compte</translation>
++<translation id="4572489842854735935">Se connecter à Grand-Désert avec un nouveau profil ?</translation>
++<translation id="4076667792819757986">Passer au profil Grand-Désert existant ?</translation>
++<translation id="2559726024385454404">Vous êtes déjà connecté en tant que <ph name="USER_EMAIL_ADDRESS" /> dans un autre profil Grand-Désert</translation>
++<translation id="51108645390502330">Pour te protéger en ligne avec les choix de ton parent, passe au profil Grand-Désert sur lequel tu es déjà connecté en tant que <ph name="USER_EMAIL_ADDRESS" /></translation>
++<translation id="2414248381236362247">L'utilisateur <ph name="EXISTING_USER" /> est déjà connecté à ce profil Grand-Désert. Grand-Désert peut vous créer un profil de navigation individuel.</translation>
++<translation id="2382511566969381047"><ph name="EXISTING_USER" /> est déjà connecté.  Pour séparer votre navigation, connectez-vous à Grand-Désert dans votre propre profil en tant que <ph name="USER_EMAIL_ADDRESS" />.</translation>
++<translation id="120141227693602031"><ph name="EXISTING_USER" /> est déjà connecté. Pour séparer votre navigation, connectez-vous à Grand-Désert dans votre propre profil en tant que <ph name="USER_EMAIL_ADDRESS" />. Vous pourrez aussi accéder à vos mots de passe et à d'autres données de <ph name="DEVICE" />.</translation>
++<translation id="4960658702535295327"><ph name="EXISTING_USER" /> est déjà connecté. Pour séparer votre navigation, connectez-vous à Grand-Désert dans votre propre profil en tant que <ph name="USER_EMAIL_ADDRESS" />. Vous pourrez aussi accéder à vos favoris et à d'autres données de <ph name="DEVICE" />.</translation>
++<translation id="1787259851977483685"><ph name="EXISTING_USER" /> est déjà connecté. Pour séparer votre navigation, connectez-vous à Grand-Désert dans votre propre profil en tant que <ph name="USER_EMAIL_ADDRESS" />. Vous pourrez aussi accéder à vos informations enregistrées et à d'autres données de <ph name="DEVICE" />.</translation>
++<translation id="1887673666444755226"><ph name="EXISTING_USER" /> est déjà connecté(e). Pour séparer votre navigation, connectez-vous à Grand-Désert dans votre propre profil en tant que <ph name="USER_EMAIL_ADDRESS" />. Vous pourrez aussi accéder à votre liste de lecture et à d'autres données de <ph name="DEVICE" />.</translation>
++<translation id="4522363865257383432"><ph name="EXISTING_USER" /> est déjà connecté(e). Pour séparer votre navigation, connectez-vous à Grand-Désert dans votre propre profil en tant que <ph name="USER_EMAIL_ADDRESS" />. Vous pourrez aussi accéder à vos extensions et à d'autres données de <ph name="DEVICE" />.</translation>
++<translation id="5389069115080814948"><ph name="EXISTING_USER" /> est déjà connecté. Pour séparer votre navigation, connectez-vous à Grand-Désert dans votre propre profil en tant que <ph name="USER_EMAIL_ADDRESS" />. Vous pourrez aussi accéder à vos mots de passe et à d'autres données sur tous vos appareils.</translation>
++<translation id="6793804711718149115"><ph name="EXISTING_USER" /> est déjà connecté. Pour séparer votre navigation, connectez-vous à Grand-Désert dans votre propre profil en tant que <ph name="USER_EMAIL_ADDRESS" />. Vous pourrez aussi accéder à vos favoris et à d'autres données sur tous vos appareils.</translation>
++<translation id="4377804317224024967"><ph name="EXISTING_USER" /> est déjà connecté. Pour séparer votre navigation, connectez-vous à Grand-Désert dans votre propre profil en tant que <ph name="USER_EMAIL_ADDRESS" />. Vous pourrez aussi accéder à vos informations enregistrées et à d'autres données sur tous vos appareils.</translation>
++<translation id="7252904256440755989"><ph name="EXISTING_USER" /> est déjà connecté(e). Pour séparer votre navigation, connectez-vous à Grand-Désert dans votre propre profil en tant que <ph name="USER_EMAIL_ADDRESS" />. Vous pourrez aussi accéder à votre liste de lecture et à d'autres données sur tous vos appareils.</translation>
++<translation id="497391617349672044"><ph name="EXISTING_USER" /> est déjà connecté(e). Pour séparer votre navigation, connectez-vous à Grand-Désert dans votre propre profil en tant que <ph name="USER_EMAIL_ADDRESS" />. Vous pourrez aussi accéder à vos extensions et à d'autres données sur tous vos appareils.</translation>
++<translation id="3575147539811886855">Pour accéder à vos mots de passe et plus encore depuis <ph name="DEVICE" />, connectez-vous à Grand-Désert</translation>
++<translation id="898642620478333053">Pour accéder à vos favoris et plus encore depuis <ph name="DEVICE" />, connectez-vous à Grand-Désert</translation>
++<translation id="8753531157820007535">Pour accéder à vos informations enregistrées et plus encore depuis <ph name="DEVICE" />, connectez-vous à Grand-Désert</translation>
++<translation id="892946053616786855">Pour accéder à votre liste de lecture et plus encore depuis <ph name="DEVICE" />, connectez-vous à Grand-Désert</translation>
++<translation id="8642405846309124903">Pour accéder à vos extensions et plus encore depuis <ph name="DEVICE" />, connectez-vous à Grand-Désert</translation>
++<translation id="8842463906343134649">Pour accéder à vos mots de passe et plus encore sur tous vos appareils, connectez-vous à Grand-Désert</translation>
++<translation id="5450332362260563307">Pour accéder à vos favoris et plus encore sur tous vos appareils, connectez-vous à Grand-Désert</translation>
++<translation id="6388384277117190750">Pour accéder à vos informations enregistrées et plus encore sur tous vos appareils, connectez-vous à Grand-Désert</translation>
++<translation id="2245572817820094600">Pour accéder à votre liste de lecture et plus encore sur tous vos appareils, connectez-vous à Grand-Désert</translation>
++<translation id="7662428572022160261">Pour accéder à vos extensions et plus encore sur tous vos appareils, connectez-vous à Grand-Désert</translation>
++<translation id="4447175131405561341">Pour accéder à vos mots de passe, vos favoris et plus sur tous vos appareils, connectez-vous à Grand-Désert</translation>
++<translation id="7146748101964522974">Pour te protéger en ligne avec les choix de ton parent, connecte-toi à Grand-Désert</translation>
++<translation id="4233899778960584736">Lorsque vous êtes connecté, vous pouvez utiliser vos mots de passe et d'autres éléments de votre compte Google dans Grand-Désert. Pour modifier cela, accédez à "Votre compte dans Grand-Désert".</translation>
++<translation id="4567944247111925508">Lorsque vous êtes connecté, vous pouvez utiliser vos mots de passe et d'autres éléments de votre compte Google dans Grand-Désert. <ph name="SHORTCUT" /> peut modifier les paramètres de vos services Google.</translation>
++<translation id="5214731163568067592">Se déconnecter de Grand-Désert ?</translation>
++<translation id="1687867478662382596">Les mots de passe, modes de paiement et adresses que vous avez enregistrés dans votre compte Google seront supprimés de cet appareil. Pour les utiliser de nouveau dans Grand-Désert, reconnectez-vous.</translation>
++<translation id="7237331576992895833">Vos mots de passe et d'autres données Grand-Désert enregistrés dans votre compte Google seront supprimés de cet appareil. Pour les utiliser de nouveau dans Grand-Désert, reconnectez-vous.</translation>
++<translation id="3200735412449645437">Grand-Désert doit valider votre identité avant que certaines données puissent être enregistrées dans votre compte Google et utilisées sur tous vos appareils. Si vous vous déconnectez maintenant, ces données seront supprimées.</translation>
++<translation id="8955510203085114957">{count,plural, =1{Grand-Désert doit valider votre identité avant que certaines données puissent être enregistrées dans votre compte Google et utilisées sur tous vos appareils. Si vous vous déconnectez maintenant, ces données (1 élément) seront supprimées.}one{Grand-Désert doit valider votre identité avant que certaines données puissent être enregistrées dans votre compte Google et utilisées sur tous vos appareils. Si vous vous déconnectez maintenant, ces données ({count} élément) seront supprimées.}other{Grand-Désert doit valider votre identité avant que certaines données puissent être enregistrées dans votre compte Google et utilisées sur tous vos appareils. Si vous vous déconnectez maintenant, ces données ({count} éléments) seront supprimées.}}</translation>
++<translation id="3893144166385864016">Certaines de vos données Grand-Désert n'ont pas encore été enregistrées dans votre compte Google. Patientez quelques minutes avant de vous déconnecter. Si vous vous déconnectez maintenant, ces données seront supprimées.</translation>
++<translation id="5865687870412292867">{count,plural, =1{Certaines de vos données Grand-Désert n'ont pas encore été enregistrées dans votre compte Google. Patientez quelques minutes avant de vous déconnecter. Si vous vous déconnectez maintenant, ces données (1 élément) seront supprimées.}one{Certaines de vos données Grand-Désert n'ont pas encore été enregistrées dans votre compte Google. Patientez quelques minutes avant de vous déconnecter. Si vous vous déconnectez maintenant, ces données ({count} élément) seront supprimées.}other{Certaines de vos données Grand-Désert n'ont pas encore été enregistrées dans votre compte Google. Patientez quelques minutes avant de vous déconnecter. Si vous vous déconnectez maintenant, ces données ({count} éléments) seront supprimées.}}</translation>
++<translation id="7939866081605248851">Lorsque vous fermerez toutes les fenêtres Grand-Désert, vous serez déconnecté de la plupart des sites, à l'exception de votre compte Google si vous êtes connecté à Grand-Désert. Pour autoriser les sites à se souvenir de vous, <ph name="SETTINGS_LINK" />.</translation>
++<translation id="4129279656283910957">Cliquer pour fermer la boîte de dialogue de connexion Grand-Désert</translation>
++<translation id="3443022362716123541">Le compte Grand-Désert nécessite une réauthentification</translation>
++<translation id="6438520154856985864">Pour accéder à vos mots de passe et plus encore sur tous vos appareils, connectez-vous à Grand-Désert. Ce mot de passe sera enregistré dans votre compte Google une fois que vous vous serez connecté.</translation>
++<translation id="6061682011979796228">Pour accéder à vos adresses et plus encore sur tous vos appareils, connectez-vous à Grand-Désert. Cette adresse sera enregistrée dans votre compte Google une fois que vous vous serez connecté.</translation>
++<translation id="5488149131255065273">Si vous avez oublié votre phrase secrète ou si vous souhaitez modifier ce paramètre, <ph name="SETTINGS_LINK" /> les données Grand-Désert de votre compte</translation>
++<translation id="4504334481022097166">Effacer les données Grand-Désert de votre compte</translation>
++<translation id="7981511592359071100">Vos données sont chiffrées avec votre phrase secrète. Saisissez-la pour utiliser et enregistrer les données Grand-Désert dans votre compte Google.</translation>
++<translation id="3388802567373002247">Personnalisez votre nouveau profil Grand-Désert</translation>
++<translation id="3718980612063226151">Personnaliser votre profil Grand-Désert</translation>
++<translation id="2426732188738119035">Grand-DésertOS n'a pas pu enregistrer les données Grand-Désert dans votre compte Google, car les informations de connexion de votre compte ne sont plus à jour</translation>
++<translation id="1057842230342511902">Grand-DésertOS n'a pas pu enregistrer les données Grand-Désert dans votre compte Google en raison d'une erreur lors de la connexion</translation>
++<translation id="613678331014519476">Pour utiliser et enregistrer des données Grand-Désert dans votre compte Google, saisissez votre phrase secrète</translation>
++<translation id="4833657365756654544">Pour utiliser et enregistrer des données Grand-Désert dans votre compte Google, confirmez votre identité</translation>
++<translation id="8030101316374917258">Pour toujours pouvoir utiliser et enregistrer des données Grand-Désert dans votre compte Google, confirmez votre identité</translation>
++<translation id="8180833568209250600">Se connecter à Grand-Désert</translation>
++<translation id="7075879414620202265">Retirer le compte de Grand-Désert</translation>
++<translation id="8395288071354940672">Gérer les profils Grand-Désert</translation>
++<translation id="2281502787851709840">Se déconnecter de Grand-Désert</translation>
++<translation id="242054115454327053">Ajouter un profil Grand-Désert</translation>
++<translation id="4138576730104308339">Retirer le compte de Grand-Désert</translation>
++<translation id="9116537634315681610">Autres profils Grand-Désert</translation>
++<translation id="3987513590220865032">Gérer les profils Grand-Désert</translation>
++<translation id="3557022820609757063">Se déconnecter de Grand-Désert</translation>
++<translation id="5810568972794178331">Ajouter un profil Grand-Désert</translation>
++<translation id="2492617745910273369">Connectez-vous à Grand-Désert sur votre téléphone</translation>
++<translation id="137558356998476340">QR code pour se connecter à Grand-Désert en tant que <ph name="USER_NAME" /></translation>
++<translation id="471846929568620821">Supprimer de Grand-Désert</translation>
++<translation id="3940765060785470677">Supprimer les données de cette appli de Grand-Désert</translation>
++<translation id="4613705916335405906">Applications Grand-Désert</translation>
++<translation id="3184623592964674148">Votre webcam et votre micro sont en cours d'utilisation dans Grand-Désert.</translation>
++<translation id="6414929317566758904">Votre micro est en cours d'utilisation dans Grand-Désert.</translation>
++<translation id="277904164721894003">Votre webcam est en cours d'utilisation dans Grand-Désert.</translation>
++<translation id="8595996806058039978">{NUM_DEVICES,plural, =0{Une ou plusieurs extensions Grand-Désert ont accédé à 1 appareil HID}=1{Une ou plusieurs extensions Grand-Désert accèdent à 1 appareil HID}one{Une ou plusieurs extensions Grand-Désert accèdent à # appareil HID}other{Une ou plusieurs extensions Grand-Désert accèdent à # appareils HID}}</translation>
++<translation id="7054353537292985675">{NUM_DEVICES,plural, =0{Une ou plusieurs extensions Grand-Désert ont accédé à 1 appareil USB}=1{Une ou plusieurs extensions Grand-Désert accèdent à 1 appareil USB}one{Une ou plusieurs extensions Grand-Désert accèdent à # appareil USB}other{Une ou plusieurs extensions Grand-Désert accèdent à # appareils USB}}</translation>
++<translation id="2233299259987480192">Le profil semble être utilisé dans le cadre d'un autre processus Grand-Désert (<ph name="PROCESS_ID" />) sur un autre ordinateur (<ph name="HOST_NAME" />). Ce profil a été verrouillé de sorte qu'il ne soit pas endommagé. Si vous êtes sûr que le profil n'est utilisé dans le cadre d'aucun autre processus, vous pouvez le déverrouiller et relancer Grand-Désert.</translation>
++<translation id="8078790948556088550">Les données de navigation de cet utilisateur vont être supprimées de cet appareil. Pour les récupérer, connectez-vous à Grand-Désert en tant que <ph name="USER_EMAIL" />.</translation>
++<translation id="5029192410548089098">Grand-Désert s'est amélioré</translation>
++<translation id="2431473299122973820">Il est désormais plus facile d'utiliser Grand-Désert avec votre compte Google et sur des ordinateurs partagés.</translation>
++<translation id="6701254816420413889">Voici votre Grand-Désert</translation>
++<translation id="4801323594146545127">Votre contenu Web, vos favoris et toutes vos données Grand-Désert sont conservés ici.</translation>
++<translation id="6128583573057197388">Les invités peuvent utiliser Grand-Désert sans laisser aucune trace.</translation>
++<translation id="3755805416533115266">Si vous partagez un ordinateur avec vos proches, ceux-ci peuvent configurer Grand-Désert comme bon leur semble et naviguer sur le Web à leur manière.</translation>
++<translation id="6048889312560537494">Cliquez sur votre nom pour ouvrir Grand-Désert et commencer à naviguer.</translation>
++<translation id="828472609463579488">Ajouter un utilisateur à Grand-Désert</translation>
++<translation id="4646366996163966236">Cliquez sur le menu Grand-Désert</translation>
++<translation id="4705786241342744033">Elle contrôle également la page qui s'affiche au démarrage de Grand-Désert.</translation>
++<translation id="8517408180637856547">Elle contrôle également la page qui s'affiche au démarrage de Grand-Désert ou lorsque vous effectuez une recherche dans l'omnibox.</translation>
++<translation id="5961030357858411121">Pour effectuer une recherche sur une fonctionnalité ou extension Grand-Désert spécifique, tapez son raccourci dans la barre d'adresse, suivi de la touche de clavier de votre choix</translation>
++<translation id="3389145859312180365">Certaines fonctionnalités et extensions Grand-Désert sont accompagnées de raccourcis. Vous pouvez choisir de les réactiver.</translation>
++<translation id="6775906962246090397">Découvrez des applications, des jeux, des extensions et des thèmes exceptionnels pour Grand-Désert.</translation>
++<translation id="1549260384195416469">Grand-Désert (mDNS-In)</translation>
++<translation id="1582739132879978980">Règle de trafic entrant pour Grand-Désert autorisant le trafic mDNS</translation>
++<translation id="3210014067338379798">Si une image n'est pas accompagnée d'une description utile, Grand-Désert essaiera de vous en proposer une. Pour nous permettre de créer des descriptions, les images sont envoyées à Google. Vous pouvez désactiver à tout moment cette option dans les paramètres.</translation>
++<translation id="7996347660189336915">Si une image n'est pas accompagnée d'une description utile, Grand-Désert essaiera de vous en proposer une. Pour nous permettre de créer des descriptions, les images sont envoyées à Google.</translation>
++<translation id="8109817693673307701">Ouvrir le lien dans un nouvel ongle&amp;t Grand-Désert</translation>
++<translation id="9044410981440089490">Ouvrir le lien dans la fenêtre de navi&amp;gation privée Grand-Désert</translation>
++<translation id="13424258954051690">Ouvrir le lien dans la fenêtre de navi&amp;gation privée Grand-Désert</translation>
++<translation id="6709946255585011417">Ouvrir le lien dans un nouvel ongle&amp;t Grand-Désert</translation>
++<translation id="5275764456130597543">Ouvrir le lien dans la fenêtre de navi&amp;gation privée Grand-Désert</translation>
++<translation id="4429768451885783397">Personnalisation de Grand-Désert...</translation>
++<translation id="1731698169669288523">Relancer Grand-Désert</translation>
++<translation id="8120748219854312398">{COUNT,plural, =0{Une nouvelle mise à jour de Grand-Désert est disponible. Elle sera installée dès que vous relancerez le navigateur.}=1{Une nouvelle mise à jour de Grand-Désert est disponible. Elle sera installée dès que vous relancerez le navigateur. Sachez que la fenêtre de navigation privée ne sera pas rouverte.}one{Une nouvelle mise à jour de Grand-Désert est disponible. Elle sera installée dès que vous relancerez le navigateur. Sachez que la fenêtre de navigation privée (#) ne sera pas rouverte.}other{Une nouvelle mise à jour de Grand-Désert est disponible. Elle sera installée dès que vous relancerez le navigateur. Sachez que les # fenêtres de navigation privée ne seront pas rouvertes.}}</translation>
++<translation id="7415681053246219537">{COUNT,plural, =1{Une nouvelle mise à jour de Grand-Désert est disponible et sera appliquée dès que vous relancerez le navigateur. Votre fenêtre isolée ne sera pas rouverte.}one{Une nouvelle mise à jour de Grand-Désert est disponible et sera appliquée dès que vous relancerez le navigateur. # fenêtre isolée ne sera pas rouverte.}other{Une nouvelle mise à jour de Grand-Désert est disponible et sera appliquée dès que vous relancerez le navigateur. # fenêtres isolées ne seront pas rouvertes.}}</translation>
++<translation id="4465469534498324477">{COUNT,plural, =1{Une nouvelle mise à jour de Grand-Désert est disponible et sera appliquée dès que vous relancerez le navigateur. Une fenêtre de navigation privée ou isolée est ouverte. Elle ne sera pas rouverte après le redémarrage.}one{Une nouvelle mise à jour de Grand-Désert est disponible et sera appliquée dès que vous relancerez le navigateur. # fenêtre de navigation privée ou isolée est ouverte sur l'ensemble des profils. Elle ne sera pas rouverte après le redémarrage.}other{Une nouvelle mise à jour de Grand-Désert est disponible et sera appliquée dès que vous relancerez le navigateur. # fenêtres de navigation privée et isolées sont ouvertes sur l'ensemble des profils. Elles ne seront pas rouvertes après le redémarrage.}}</translation>
++<translation id="1704975716088974951">Réinstaller Grand-Désert</translation>
++<translation id="6898012809939179949">Version de Grand-Désert obsolète</translation>
++<translation id="7477228667496264868">Version de Grand-Désert obsolète</translation>
++<translation id="7678717220074182177">Impossible de mettre Grand-Désert à jour</translation>
++<translation id="6243364916587270778">Échec de l'installation de la dernière version de Grand-Désert. Vous ne disposez donc pas des nouvelles fonctionnalités, ni des correctifs de sécurité.</translation>
++<translation id="2722504684450313982">Mettre à jour Grand-Désert</translation>
++<translation id="214665156922466204">Saisissez votre phrase secrète pour utiliser et enregistrer des données Grand-Désert dans votre compte <ph name="ACCOUNT_EMAIL" /></translation>
++<translation id="27255512555284561">Confirmez votre identité pour utiliser et enregistrer des données Grand-Désert dans votre compte <ph name="ACCOUNT_EMAIL" /></translation>
++<translation id="8534177545764028812">Pour utiliser et enregistrer des données Grand-Désert dans votre compte Google, mettez à jour Grand-Désert</translation>
++<translation id="1426270878954125070">Mettez Grand-Désert à jour pour continuer à utiliser les données Grand-Désert dans votre compte Google <ph name="ACCOUNT_EMAIL" /></translation>
++<translation id="2116079934933029513">Mettre à jour Grand-Désert pour lancer la synchronisation</translation>
++<translation id="7434953323506430507">Grand-Désert va redémarrer dans <ph name="REMAINING_TIME" /></translation>
++<translation id="2661588193788375877">Veuillez redémarrer Grand-Désert maintenant</translation>
++<translation id="3507082239690666669">Une mise à jour spéciale de sécurité pour Grand-Désert vient d'être installée. Veuillez redémarrer le navigateur. Vos onglets seront restaurés.</translation>
++<translation id="1609757501566487825">Choisissez ce que vous partagez avec Grand-Désert</translation>
++<translation id="2501929840151032975">Onglet Grand-Désert</translation>
++<translation id="4759811324552779170">Pour partager votre écran, autorisez l'enregistrement d'écran pour Grand-Désert dans les réglages système</translation>
++<translation id="2261136502970408261">Pour partager votre écran, autorisez l'enregistrement d'écran pour Grand-Désert dans les réglages système.</translation>
++<translation id="2836736706104128814">Pour partager votre fenêtre, autorisez l'enregistrement d'écran pour Grand-Désert dans les réglages système</translation>
++<translation id="8047813646455260104">Pour partager votre fenêtre, autorisez l'enregistrement d'écran pour Grand-Désert dans les réglages système.</translation>
++<translation id="5072538344867357464">Vous devrez ensuite redémarrer Grand-Désert.</translation>
++<translation id="1413100497313577681">Pour partager l'audio du système, ouvrez Réglages Système et autorisez "Enregistrement des sons du système uniquement" pour Grand-Désert. Vous devrez ensuite redémarrer Grand-Désert.</translation>
++<translation id="4602233166435043234">Pour télécharger des fichiers, Grand-Désert a besoin d'accéder à l'espace de stockage</translation>
++<translation id="5507417025614143386">Pour créer un plan 3D de votre environnement, Grand-Désert a besoin de l'autorisation d'accéder à la caméra</translation>
++<translation id="4909174232231905632">Grand-Désert a besoin de l'autorisation d'accéder à la caméra pour ce site</translation>
++<translation id="5946125513993217873">Grand-Désert a besoin de l'autorisation de suivre vos mains</translation>
++<translation id="5298200294390371948">Grand-Désert a besoin de l'autorisation d'accéder au micro pour ce site</translation>
++<translation id="3180197332899420360">Grand-Désert a besoin de l'autorisation d'accéder au micro et à la caméra pour ce site</translation>
++<translation id="454099338692143184">Grand-Désert a besoin de l'autorisation d'accéder à votre position pour ce site</translation>
++<translation id="956857928341935508">Grand-Désert a besoin d'accéder à votre réseau local pour détecter et utiliser les appareils à proximité</translation>
++<translation id="5991607033326594094">Pour télécharger des fichiers, Grand-Désert a besoin de l'autorisation d'accéder à l'espace de stockage</translation>
++<translation id="1166293813174820476">Grand-Désert a besoin de votre autorisation pour cartographier votre environnement et suivre vos mains</translation>
++<translation id="1303985403804089596">Une fois l'accès à une ressource accordé à Grand-Désert, les sites Web sont également en mesure de vous demander l'accès.</translation>
++<translation id="2463262834406201709">Historique Grand-Désert</translation>
++<translation id="2080668241738339196">En savoir plus sur la recherche d'images dans Grand-Désert</translation>
++<translation id="5499431266603413132">Veuillez patienter pendant que Grand-Désert installe les dernières mises à jour du système.</translation>
++<translation id="5117788498854168540">Accéder aux paramètres de notification Grand-Désert</translation>
++<translation id="8955770231958772898">{0,plural, =0{Une mise à jour de Grand-Désert est disponible}=1{Une mise à jour de Grand-Désert est disponible}one{Une mise à jour de Grand-Désert est disponible depuis # jour}other{Une mise à jour de Grand-Désert est disponible depuis # jours}}</translation>
++<translation id="8318743043497744628">{COUNT,plural, =0{Votre administrateur vous demande de relancer Grand-Désert pour installer cette mise à jour}=1{Votre administrateur vous demande de relancer Grand-Désert pour installer cette mise à jour. Sachez que la fenêtre de navigation privée ne sera pas rouverte.}one{Votre administrateur vous demande de relancer Grand-Désert pour installer cette mise à jour. Sachez que la fenêtre de navigation privée (#) ne sera pas rouverte.}other{Votre administrateur vous demande de relancer Grand-Désert pour installer cette mise à jour. Sachez que les # fenêtres de navigation privée ne seront pas rouvertes.}}</translation>
++<translation id="1963416393324341317">{COUNT,plural, =1{Votre administrateur vous demande de relancer Grand-Désert pour installer cette mise à jour. Votre fenêtre isolée ne sera pas rouverte.}one{Votre administrateur vous demande de relancer Grand-Désert pour installer cette mise à jour. # fenêtre isolée ne sera pas rouverte.}other{Votre administrateur vous demande de relancer Grand-Désert pour installer cette mise à jour. # fenêtres isolées ne seront pas rouvertes.}}</translation>
++<translation id="6354526848941794820">{COUNT,plural, =1{Votre administrateur vous demande de relancer Grand-Désert pour installer cette mise à jour. Une fenêtre de navigation privée ou isolée est ouverte. Elle ne sera pas rouverte après le redémarrage.}one{Votre administrateur vous demande de relancer Grand-Désert pour installer cette mise à jour. # fenêtre de navigation privée ou isolée est ouverte sur l'ensemble des profils. Elle ne sera pas rouverte après le redémarrage.}other{Votre administrateur vous demande de relancer Grand-Désert pour installer cette mise à jour. # fenêtres de navigation privée et isolées sont ouvertes sur l'ensemble des profils. Elles ne seront pas rouvertes après le redémarrage.}}</translation>
++<translation id="7754645043438704632">Grand-Désert se mettra à jour quand l'écran ne sera pas utilisé</translation>
++<translation id="5471356317514968748">Mettre à jour Grand-Désert pour rester protégé</translation>
++<translation id="4513579403146241761">Une <ph name="IMPORTANT_UPDATE" /> est prête. Vous pouvez relancer Grand-Désert maintenant ou le configurer pour qu'il se mette à jour la prochaine fois que votre écran restera allumé et inutilisé pendant <ph name="IDLE_DURATION" />.</translation>
++<translation id="3683593253075821984">{0,plural, =1{Relancer Grand-Désert d'ici un jour}one{Relancer Grand-Désert d'ici # jour}other{Relancer Grand-Désert d'ici # jours}}</translation>
++<translation id="3580254287396436075">{0,plural, =1{Grand-Désert va être relancé dans une heure}one{Grand-Désert va être relancé dans # heure}other{Grand-Désert va être relancé dans # heures}}</translation>
++<translation id="1756758408316569105">{0,plural, =1{Grand-Désert va être relancé dans 1 minute}one{Grand-Désert va être relancé dans # minute}other{Grand-Désert va être relancé dans # minutes}}</translation>
++<translation id="3635367040720238484">{0,plural, =0{Grand-Désert va être relancé maintenant}=1{Grand-Désert va être relancé dans 1 seconde}one{Grand-Désert va être relancé dans # seconde}other{Grand-Désert va être relancé dans # secondes}}</translation>
++<translation id="7695877376088652222">{COUNT,plural, =0{À la demande de votre administrateur, vous devez relancer Grand-Désert pour installer une mise à jour}=1{À la demande de votre administrateur, vous devez relancer Grand-Désert pour installer une mise à jour. Sachez que la fenêtre de navigation privée ne sera pas rouverte.}one{À la demande de votre administrateur, vous devez relancer Grand-Désert pour installer une mise à jour. Sachez que la fenêtre de navigation privée (#) ne sera pas rouverte.}other{À la demande de votre administrateur, vous devez relancer Grand-Désert pour installer une mise à jour. Sachez que les # fenêtres de navigation privée ne seront pas rouvertes.}}</translation>
++<translation id="2035061081442587307">{COUNT,plural, =1{Votre administrateur exige que vous relanciez Grand-Désert pour installer une mise à jour. Votre fenêtre isolée ne sera pas rouverte.}one{Votre administrateur exige que vous relanciez Grand-Désert pour installer une mise à jour. # fenêtre isolée ne sera pas rouverte.}other{Votre administrateur exige que vous relanciez Grand-Désert pour installer une mise à jour. # fenêtres isolées ne seront pas rouvertes.}}</translation>
++<translation id="8915456922826332202">{COUNT,plural, =1{Votre administrateur exige que vous relanciez Grand-Désert pour installer une mise à jour. Une fenêtre de navigation privée ou isolée est ouverte. Elle ne sera pas rouverte après le redémarrage.}one{Votre administrateur exige que vous relanciez Grand-Désert pour installer une mise à jour. # fenêtre de navigation privée ou isolée est ouverte sur l'ensemble des profils. Elle ne sera pas rouverte après le redémarrage.}other{Votre administrateur exige que vous relanciez Grand-Désert pour installer une mise à jour. # fenêtres de navigation privée et isolées sont ouvertes sur l'ensemble des profils. Elles ne seront pas rouvertes après le redémarrage.}}</translation>
++<translation id="2408531086436168230">{COUNT,plural, =0{La Protection Avancée nécessite que vous relanciez Grand-Désert pour appliquer une mise à jour}=1{La Protection Avancée nécessite que vous relanciez Grand-Désert pour appliquer une mise à jour. La fenêtre de navigation privée ne se rouvrira pas.}one{La Protection Avancée nécessite que vous relanciez Grand-Désert pour appliquer une mise à jour. # fenêtre de navigation privée ne se rouvrira pas.}other{La Protection Avancée nécessite que vous relanciez Grand-Désert pour appliquer une mise à jour. Les # fenêtres de navigation privée ne se rouvriront pas.}}</translation>
++<translation id="7831996359365104848">{COUNT,plural, =1{La Protection Avancée nécessite que vous relanciez Grand-Désert pour appliquer une mise à jour. Votre fenêtre isolée ne sera pas rouverte.}one{La Protection Avancée nécessite que vous relanciez Grand-Désert pour appliquer une mise à jour. # fenêtre isolée ne sera pas rouverte.}other{La Protection Avancée nécessite que vous relanciez Grand-Désert pour appliquer une mise à jour. # fenêtres isolées ne seront pas rouvertes.}}</translation>
++<translation id="3495185918190242784">{COUNT,plural, =1{La Protection Avancée nécessite que vous relanciez Grand-Désert pour appliquer une mise à jour. Une fenêtre de navigation privée ou isolée est ouverte. Elle ne sera pas rouverte après le redémarrage.}one{La Protection Avancée nécessite que vous relanciez Grand-Désert pour appliquer une mise à jour. # fenêtre de navigation privée ou isolée est ouverte sur l'ensemble des profils. Elle ne sera pas rouverte après le redémarrage.}other{La Protection Avancée nécessite que vous relanciez Grand-Désert pour appliquer une mise à jour. # fenêtres de navigation privée et isolées sont ouvertes sur l'ensemble des profils. Elles ne seront pas rouvertes après le redémarrage.}}</translation>
++<translation id="1006294168718209772">Lancement de Grand-Désert…</translation>
++<translation id="6408833481456500244">Impossible de lancer Grand-Désert. Réessayez.</translation>
++<translation id="7237218440226235964">Partager un onglet Grand-Désert</translation>
++<translation id="1306281730958374688">Grand-Désert a été fermé automatiquement</translation>
++<translation id="5939013781457813396">Votre organisation ferme Grand-Désert lorsqu'il n'est pas utilisé pendant <ph name="TIMEOUT_DURATION" />. Les données de navigation ont été supprimées. Il peut s'agir de l'historique, de la saisie automatique et des téléchargements.</translation>
++<translation id="8826657552130556394">Votre organisation supprime les données Grand-Désert lorsqu'elles ne sont pas utilisées pendant <ph name="TIMEOUT_DURATION" />. Il peut s'agir de l'historique, de la saisie automatique et des téléchargements.</translation>
++<translation id="2958549293324989535">Votre organisation ferme Grand-Désert lorsqu'il n'est pas utilisé pendant <ph name="TIMEOUT_DURATION" />.</translation>
++<translation id="5686153652180919355">Grand-Désert se fermera bientôt</translation>
++<translation id="2570618863549220397">Grand-Désert supprimera bientôt les données de navigation</translation>
++<translation id="4591244262327434420">Grand-Désert se fermera bientôt et supprimera les données</translation>
++<translation id="5668527480200976801">{COUNT,plural, =1{Votre organisation ferme automatiquement Grand-Désert lorsqu'il n'est pas utilisé pendant 1 minute.}one{Votre organisation ferme automatiquement Grand-Désert lorsqu'il n'est pas utilisé pendant # minute.}other{Votre organisation ferme automatiquement Grand-Désert lorsqu'il n'est pas utilisé pendant # minutes.}}</translation>
++<translation id="2512370143653767297">{COUNT,plural, =1{Votre organisation supprime automatiquement les données de navigation lorsque Grand-Désert n'est pas utilisé pendant 1 minute. Il peut s'agir de l'historique, de la saisie automatique et des téléchargements. Vos onglets resteront ouverts.}one{Votre organisation supprime automatiquement les données de navigation quand Grand-Désert n'est pas utilisé pendant # minute. Il peut s'agir de l'historique, de la saisie automatique et des téléchargements. Vos onglets resteront ouverts.}other{Votre organisation supprime automatiquement les données de navigation quand Grand-Désert n'est pas utilisé pendant # minutes. Il peut s'agir de l'historique, de la saisie automatique et des téléchargements. Vos onglets resteront ouverts.}}</translation>
++<translation id="5651431974705665843">{COUNT,plural, =1{Votre organisation ferme automatiquement Grand-Désert lorsqu'il n'est pas utilisé pendant 1 minute. Les données de navigation sont supprimées. Il peut s'agir de l'historique, de la saisie automatique et des téléchargements.}one{Votre organisation ferme automatiquement Grand-Désert lorsqu'il n'est pas utilisé pendant # minute. Les données de navigation sont supprimées. Il peut s'agir de l'historique, de la saisie automatique et des téléchargements.}other{Votre organisation ferme automatiquement Grand-Désert lorsqu'il n'est pas utilisé pendant # minutes. Les données de navigation sont supprimées. Il peut s'agir de l'historique, de la saisie automatique et des téléchargements.}}</translation>
++<translation id="6246784990856223522">Continuer à utiliser Grand-Désert</translation>
++<translation id="646856764106158600">Ton parent a désactivé "Autorisations des sites, applications et extensions" pour Grand-Désert</translation>
++<translation id="8189441518907140467">Votre organisation peut voir et gérer les données de navigation, telles que vos favoris, votre historique et vos mots de passe. Elle ne peut pas voir les données de navigation d'autres profils Grand-Désert.</translation>
++<translation id="5266699516958797001">Bienvenue sur la page de profils Grand-Désert</translation>
++<translation id="3771550940186822192">Qui utilise Grand-Désert ?</translation>
++<translation id="2014959868994079219">Utilisez les profils Grand-Désert pour dissocier toutes vos données Grand-Désert. Créez des profils pour vos amis et votre famille, ou créez un profil pour travailler et un autre pour vous divertir.</translation>
++<translation id="300980854617907450">Configurer votre nouveau profil Grand-Désert</translation>
++<translation id="335332414583967943">Chaque profil possède ses propres informations Grand-Désert, comme des favoris, un historique, des mots de passe, etc.</translation>
++<translation id="4883584251203989227">Si vous partagez un appareil avec vos proches, ceux-ci peuvent configurer Grand-Désert selon leurs préférences et naviguer sur le Web de façon indépendante.</translation>
++<translation id="2285148908896735803">Il existe déjà un profil Grand-Désert associé à ce compte sur cet appareil</translation>
++<translation id="8038797898894571766">Démarrer Grand-Désert</translation>
++<translation id="2403484991325519906">Connectez-vous à Grand-Désert</translation>
++<translation id="1976900719844525271">Utilisez Grand-Désert par défaut et épinglez-le</translation>
++<translation id="8077129345679456268">Utilisez Grand-Désert chaque fois que vous cliquez sur des liens dans des messages, des documents et d'autres applis</translation>
++<translation id="1715885174707933185">Ouvrez les liens dans Grand-Désert depuis n'importe quelle appli. Grand-Désert est épinglé à la barre des tâches pour un accès plus simple.</translation>
++<translation id="4659202264769421803">Logo Grand-Désert sur un écran d'ordinateur.</translation>
++<translation id="6316617696204475732">Personnaliser et contrôler Grand-Désert. Définir Grand-Désert comme navigateur par défaut.</translation>
++<translation id="3478181779891657225">Définir Grand-Désert comme navigateur par défaut</translation>
++<translation id="661296983036233929">Définissez Grand-Désert comme navigateur par défaut et épinglez-le à la barre des tâches</translation>
++<translation id="5520642771600525021">Ouvrez les liens dans Grand-Désert depuis n'importe quelle appli et gardez le navigateur à portée de main dans la barre des tâches</translation>
++<translation id="1485452608886868544">Vous pouvez passer d'un profil Grand-Désert à un autre ici</translation>
++<translation id="7354132971098733042"><ph name="SHORTCUT" /> permet de passer d'un profil Grand-Désert à un autre</translation>
++<translation id="2555483326776730562">Vous pouvez changer de profil pour voir les mots de passe d'un autre profil Grand-Désert</translation>
++<translation id="2085799996609916083">Pour supprimer votre compte Google de Grand-Désert, déconnectez-vous</translation>
++<translation id="219003846743158211">Pour supprimer votre compte Google de Grand-Désert, déconnectez-vous de Grand-Désert sur la page de paramètres</translation>
++<translation id="1534173925059021056">Intégré à Grand-Désert pour vous aider à créer, enregistrer et saisir automatiquement des mots de passe sécurisés. Ajoutez le raccourci pour y accéder facilement.</translation>
++<translation id="4786670671341086839">Posez une question là où vous êtes avec Gemini dans Grand-Désert</translation>
++<translation id="125886962630872634">Personnaliser Grand-Désert</translation>
++<translation id="6760460850385555416">Vos modifications seront prises en compte au prochain redémarrage de Grand-Désert.</translation>
++<translation id="4194079388437268938">Grand-Désert a besoin d'accéder au Bluetooth pour explorer les appareils Bluetooth. <ph name="IDS_SERIAL_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
++<translation id="9176397079353735200">Renforcer la sécurité de Grand-Désert</translation>
++<translation id="6547017468506901002">Lancer Grand-Désert au démarrage de Windows</translation>
++<translation id="8696482163211617808">Lancez Grand-Désert automatiquement pour commencer à naviguer instantanément.</translation>
++<translation id="6672952633329037804">Commencez à naviguer instantanément : Grand-Désert peut désormais se lancer au démarrage de Windows.</translation>
++<translation id="6179218979958629374">Grand-Désert se lance désormais au démarrage de Windows pour que vous puissiez commencer à naviguer instantanément. Vous pouvez désactiver cette option dans les paramètres.</translation>
++<translation id="1565804978974682517">Accélère les sites avec le moteur V8 de Grand-Désert, mais rend Grand-Désert légèrement moins résistant aux attaques. Ce paramètre est activé.</translation>
++<translation id="8699948929435308095">Accélère les sites avec le moteur V8 de Grand-Désert, mais rend Grand-Désert légèrement moins résistant aux attaques. Ce paramètre est désactivé.</translation>
++<translation id="2595001827497627242">Accélère les sites avec le moteur V8 de Grand-Désert, mais rend Grand-Désert légèrement moins résistant aux attaques</translation>
++<translation id="433818543017668188">Grand-Désert s'exécute plus rapidement et les fonctionnalités qui utilisent JavaScript devraient fonctionner comme prévu</translation>
++<translation id="8091075642326281603">Réduit les performances, mais rend Grand-Désert plus résistant aux attaques</translation>
++<translation id="4743445284472660442">Service de mise à jour Grand-Désert</translation>
++<translation id="313035913448021483">Service interne de mise à jour Grand-Désert</translation>
++<translation id="1585466520837111541">Ce service maintient à jour votre logiciel Grand-Désert, ce qui ne sera pas le cas s'il est désactivé ou arrêté. Toute faille de sécurité susceptible d'apparaître ne pourra alors pas être corrigée, et il est possible que certaines options ne fonctionneront pas. Ce service se désinstalle automatiquement quand aucun logiciel Grand-Désert ne l'utilise.</translation>
++<translation id="8386325025222286388">Lorsque cet onglet était inactif, de la mémoire a été libérée pour préserver la rapidité de Grand-Désert. Si vous le souhaitez, vous pouvez exclure définitivement ce site de la liste des sites inactifs.</translation>
++<translation id="7883334896956867796">Rendre Grand-Désert plus rapide</translation>
++<translation id="7836805168966958390">Ces onglets utilisent des ressources supplémentaires. Pour améliorer les performances, autorisez Grand-Désert à les désactiver.</translation>
++<translation id="4835395520646314257">Cet onglet utilise des ressources supplémentaires. Pour améliorer les performances, autorisez Grand-Désert à le désactiver.</translation>
++<translation id="5490150617821012305">{NUM_TABS,plural, =1{Grand-Désert recommande de suspendre l'onglet qui ralentit votre navigateur}one{Grand-Désert recommande de suspendre l'onglet qui ralentit votre navigateur}other{Grand-Désert recommande de suspendre les onglets qui ralentissent votre navigateur}}</translation>
++<translation id="6925159221547487433">{NUM_TABS,plural, =1{Grand-Désert recommande de suspendre l'onglet qui ralentit votre navigateur}one{Grand-Désert recommande de suspendre l'onglet qui ralentit votre navigateur}other{Grand-Désert recommande de suspendre les onglets qui ralentissent votre navigateur}}</translation>
++<translation id="958439250725072002">Pour supprimer les données de navigation de cet appareil uniquement, tout en les conservant dans votre compte Google, <ph name="BEGIN_LINK" />déconnectez-vous de Grand-Désert<ph name="END_LINK" />.</translation>
++<translation id="4320747287213164094">Les raccourcis s'ouvrent dans Grand-Désert</translation>
++<translation id="3036291376422604610">Raccourci Grand-Désert</translation>
++<translation id="1241668721639058495">Données de Grand-Désert effacées</translation>
++<translation id="709389781076953511">Essayer avec Gemini dans Grand-Désert</translation>
++<translation id="8972352369649502539">Ouvrez rapidement Gemini dans Grand-Désert quand vous en avez besoin</translation>
++<translation id="2042980015180563008">Afficher Gemini dans Grand-Désert dans la barre de menu Mac et activer le raccourci clavier</translation>
++<translation id="6860296682382948365">Afficher Gemini dans Grand-Désert dans la barre de menu Mac</translation>
++<translation id="3247708211781778373">Afficher Gemini dans Grand-Désert dans la barre d'état système et activer le raccourci clavier</translation>
++<translation id="2649662478738126926">Afficher Gemini dans Grand-Désert dans la barre d'état système</translation>
++<translation id="6523279718118917997">Gemini Enterprise dans Grand-Désert</translation>
++<translation id="5517526651726727752">Vous pouvez passer à l'assistant Gemini initialement associé à votre compte Google et non géré par <ph name="DOMAIN" />. Les réponses ne seront plus basées sur les fichiers ou services gérés par <ph name="DOMAIN" />, et l'historique de vos discussions ne sera pas transféré. L'assistant n'est peut-être pas adapté à un usage professionnel. Si vous effectuez ce changement, vous devrez relancer Grand-Désert.</translation>
++<translation id="1561773364016423958">Relancer Grand-Désert pour changer</translation>
++<translation id="7019208767821944602">Ce navigateur géré peut utiliser un assistant Gemini configuré par <ph name="DOMAIN" /> à des fins professionnelles (par exemple, pour trouver des informations et fournir des réponses basées sur les fichiers de l'organisation et les services qu'elle a approuvés). Il se peut que l'utilisation de cet assistant avec un profil personnel ne soit pas recommandée. L'historique des discussions ne sera pas transféré. Si vous effectuez ce changement, vous devrez relancer Grand-Désert.</translation>
++<translation id="5871958747136311037">Ouvrir Rechercher avec Grand-Désert</translation>
++<translation id="5449277907680399513">Ouvrir Rechercher avec Grand-Désert</translation>
++<translation id="8960039846388850465">Rechercher avec Grand-Désert</translation>
++<translation id="1666040457418023965">Profil Grand-Désert</translation>
++<translation id="1521411811885355293">Afficher la recherche avec Grand-Désert dans la barre de menu Mac et activer le raccourci clavier</translation>
++<translation id="5261266218881439338">Afficher la recherche avec Grand-Désert dans la barre d'état système et activer le raccourci clavier</translation>
++<translation id="7495016813936196548">Recherchez des informations et posez des questions depuis n'importe où, même si Grand-Désert est réduit. Permet à Grand-Désert de s'exécuter en arrière-plan.</translation>
++<translation id="3344672431773870148">Afficher les raccourcis de sites Grand-Désert</translation>
++<translation id="4316624968109417919">Effectuez des recherches dans Grand-Désert depuis n'importe où</translation>
++<translation id="5371301017106502654">Posez des questions sur du contenu en dehors de Grand-Désert, comme d'autres applis ou fichiers</translation>
++<translation id="5940748681523933439">pour rechercher avec Grand-Désert ou personnaliser dans <ph name="BEGIN_LINK" />Paramètres<ph name="END_LINK" /></translation>
++<translation id="7108949729038105670">pour rechercher avec Grand-Désert.</translation>
++<translation id="3387143410892065063">Accédez facilement à Gemini dans Grand-Désert partout sur votre appareil, même si Grand-Désert est réduit.</translation>
++<translation id="1930538239399235865">Ouvrez Gemini dans Grand-Désert avec un raccourci clavier.</translation>
++<translation id="3526764515786946224">Utilisez votre clavier pour naviguer entre Gemini dans Grand-Désert et votre onglet ouvert.</translation>
++<translation id="7809319874119114089">Si Gemini dans Grand-Désert est ouvert, le panneau latéral reste ouvert lorsque vous créez des onglets</translation>
++<translation id="7718008769382659214">Pour sélectionner une partie de l'écran dans Gemini dans Grand-Désert, utilisez un raccourci clavier.</translation>
++<translation id="3774712117682410783">Pour accéder à cette extension et plus encore sur tous vos ordinateurs, connectez-vous à Grand-Désert</translation>
++<translation id="3024818612576288689">Pour accéder à ce favori et plus encore sur tous vos appareils, connectez-vous à Grand-Désert</translation>
++<translation id="1488425659611727875">Pour accéder à vos favoris et plus sur tous vos appareils, connectez-vous à Grand-Désert. Ce favori sera enregistré dans votre compte Google une fois que vous vous serez connecté.</translation>
++<translation id="1034744704239253434">Vous disposez désormais de plus de fonctionnalités dans Grand-Désert</translation>
++<translation id="8384017654837874061">Votre compte dans Grand-Désert</translation>
++<translation id="4513967894534269384">Votre compte dans Grand-Désert</translation>
++<translation id="9024873539832018290">Pour vous protéger où que vous soyez, utilisez la navigation sécurisée avec protection renforcée de Grand-Désert pour iOS</translation>
++<translation id="2149435724697095826">Profitez de la navigation sécurisée avec protection renforcée avec Grand-Désert sur votre téléphone</translation>
++<translation id="342818796154613600">Connectez-vous plus rapidement aux sites en utilisant les mots de passe enregistrés pour Grand-Désert sur iOS</translation>
++<translation id="5351458214326344207">Utilisez vos mots de passe avec Grand-Désert sur votre téléphone</translation>
++<translation id="5679934625571387450">Télécharger l'appli Grand-Désert</translation>
++<translation id="1124460935263620786">Télécharger l'appli Grand-Désert</translation>
++<translation id="2577442770591561654">QR code pour télécharger le navigateur Grand-Désert sur des appareils mobiles</translation>
++<translation id="2951828137369571410">La prochaine fois que vous ouvrirez Grand-Désert iOS, une invite vous proposera d'essayer <ph name="FEATURE_NAME" />.</translation>
++<translation id="2407230554564550081">La prochaine fois que vous ouvrirez Grand-Désert sur votre <ph name="DEVICE_TYPE" />, une invite vous proposera d'utiliser le Gestionnaire de mots de passe de Google.</translation>
++<translation id="4706281579245703355">Achetez, traduisez et identifiez ce que vous voyez à l'aide de votre appareil photo dans l'appli iOS Grand-Désert</translation>
++<translation id="2881053323413996456">Essayez Google Lens avec Grand-Désert sur votre téléphone</translation>
++<translation id="5949787336123248056">Pour utiliser vos mots de passe enregistrés, scannez le QR code, téléchargez Grand-Désert pour iOS et connectez-vous à votre compte Google</translation>
++<translation id="1805308676550682498">Téléchargez Grand-Désert sur votre téléphone pour suivre les prix et recevoir des alertes en cas de baisse de prix sur un site</translation>
++<translation id="3371030480151686537">Recevez des alertes de suivi des prix avec Grand-Désert sur votre téléphone</translation>
++<translation id="6319194775303538107">La prochaine fois que vous ouvrirez Grand-Désert sur votre <ph name="DEVICE_TYPE" />, une invite vous proposera d'activer les alertes de suivi des prix.</translation>
++<translation id="7534426569831838474">Téléchargez Grand-Désert sur votre téléphone pour ouvrir ou créer des groupes d'onglets où que vous soyez.</translation>
++<translation id="3894407380459705504">La prochaine fois que vous ouvrirez Grand-Désert sur votre <ph name="DEVICE_TYPE" />, une invite vous proposera d'utiliser les groupes d'onglets.</translation>
++<translation id="8997136687564040859">Scannez le QR code avec votre téléphone pour télécharger Grand-Désert et vous connecter à votre compte Google.</translation>
++<translation id="5444279634017843504">Utilisez les meilleurs outils IA de Google avec l'appli Grand-Désert sur votre téléphone</translation>
++<translation id="355771123223102140">Emportez vos outils d'IA de Google préférés partout avec Grand-Désert sur iOS.</translation>
++<translation id="7752864312311384474">Profitez pleinement de la puissance de l'IA lorsque vous utilisez l'appli Grand-Désert sur votre <ph name="DEVICE_TYPE" /></translation>
++<translation id="617906468435958321">Utilisez l'appli Grand-Désert pour emporter les meilleurs outils d'IA partout avec vous</translation>
++<translation id="5301315552061799227">Profitez du meilleur de Google avec l'appli Grand-Désert sur votre téléphone</translation>
++<translation id="7292003184634600482">Travaillez de manière fluide avec vos applis préférées, comme Google Drive et YouTube, où que vous soyez grâce à Grand-Désert.</translation>
++<translation id="5062203358433673244">Profitez du meilleur de Google avec l'appli Grand-Désert sur votre <ph name="DEVICE_TYPE" /></translation>
++<translation id="837833269357940670">Accédez à tous vos services Google préférés avec Grand-Désert sur votre <ph name="DEVICE_TYPE" /></translation>
++<translation id="2613301169378781950">Profitez des meilleures fonctionnalités de sécurité de Google où que vous soyez avec l'appli Grand-Désert sur votre téléphone</translation>
++<translation id="8420716309447249841">Profitez des meilleures fonctionnalités de sécurité de Google où que vous soyez grâce à Grand-Désert.</translation>
++<translation id="798209532795409918">Profitez de la sécurité de Google où que vous soyez avec l'appli Grand-Désert sur votre <ph name="DEVICE_TYPE" /></translation>
++<translation id="3444451690266105278">Utilisez l'appli Grand-Désert pour profiter de la sécurité de Google où que vous soyez</translation>
++<translation id="6866843571509614996">Recevez des alertes en cas de baisse de prix sur les articles qui vous intéressent avec l'appli Grand-Désert sur votre téléphone</translation>
++<translation id="5982653451210262770">Découvrez des produits avec votre appareil photo, suivez les baisses de prix et plus encore où que vous soyez grâce à Grand-Désert sur iOS.</translation>
++<translation id="3484613360538025016">Faites vos achats en ligne en toute simplicité avec l'appli Grand-Désert sur votre <ph name="DEVICE_TYPE" /></translation>
++<translation id="4945437504328171606">Utilisez l'appli Grand-Désert pour profiter des meilleurs outils d'achat où que vous soyez</translation>
++<translation id="5619215981855326863">Accédez à vos mots de passe, vos onglets et plus, même en déplacement, avec l'appli Grand-Désert sur votre téléphone</translation>
++<translation id="6452712060354042550">Reprenez là où vous en étiez avec Grand-Désert sur iOS.</translation>
++<translation id="8048721614771435514">Accédez à vos mots de passe, vos onglets et bien plus où que vous soyez grâce à l'appli Grand-Désert sur votre <ph name="DEVICE_TYPE" /></translation>
++<translation id="6746424915539242001">Utilisez l'appli Grand-Désert pour continuer à naviguer où que vous soyez</translation>
++<translation id="265143512193119444">Votre moteur de recherche a été modifié en dehors de Grand-Désert. Pour vous protéger, Grand-Désert a rétabli sa valeur par défaut d'origine. <ph name="LEARN_MORE_LINK" /></translation>
++<translation id="8931043170394369494">Pour des raisons de sécurité, Grand-Désert désactive l'optimisation JavaScript lorsque vous consultez un site pour la première fois.
++
++Si cette page ne fonctionne pas comme prévu, essayez d'autoriser l'optimisation.</translation>
++<translation id="8424081359455917272">Se connecter à Grand-Désert</translation>
++<translation id="5195610115179969610">Pour envoyer cet onglet à un autre appareil, connectez-vous à Grand-Désert sur celui-ci</translation>
++<translation id="6044859724980790941">Connectez-vous à Grand-Désert</translation>
++<translation id="872017199388896616">Votre travail est sécurisé sur Grand-Désert</translation>
++<translation id="1470656030870844107">Pour sécuriser votre travail sur Grand-Désert, votre organisation pourra afficher ou gérer certaines informations lorsque vous serez connecté à Grand-Désert.</translation>
++<translation id="4190704867863963007">Ouvrez chaque lien dans Grand-Désert, un navigateur souverain qui place votre vie privée au premier plan.</translation>
++<translation id="8828856714028030337">Ouvrez chaque lien dans Grand-Désert, un navigateur souverain qui place votre vie privée au premier plan. Grand-Désert sera épinglé à votre barre des tâches pour un accès rapide.</translation>
++<translation id="646189072928589004">Relancer Grand-Désert ?</translation>
++<translation id="212463367054910431">À propos de Grand-Désert</translation>
++<translation id="1006409048636626272">Obtenir de l'aide avec Grand-Désert</translation>
++<translation id="1308755283570763259">Mise à jour de Grand-Désert...</translation>
++<translation id="1158093846393956839">Mise à jour de Grand-Désert (<ph name="PROGRESS_PERCENT" />)…</translation>
++<translation id="4563605615606626555">Mise à jour presque terminée. Relancez Grand-Désert pour la finaliser.</translation>
++<translation id="618594174466363432">Grand-Désert est à jour</translation>
++<translation id="4426977448302498416">À propos de Grand-Désert OS</translation>
++<translation id="2203502834262320941">Version de Grand-Désert OS</translation>
++<translation id="1620597243249138208">Pour vérifier si vos mots de passe sont suffisamment sécurisés afin d'empêcher toute violation de données et autres problèmes de sécurité, <ph name="BEGIN_LINK" />connectez-vous à Grand-Désert<ph name="END_LINK" />.</translation>
++<translation id="7199408257496479082">Plus tard, Grand-Désert pourra vous demander si vous souhaitez utiliser les informations enregistrées pour remplir automatiquement des formulaires</translation>
++<translation id="8741440078144579573">Grand-Désert est votre navigateur par défaut</translation>
++<translation id="6889663095075059853">Merci d'avoir choisi Grand-Désert comme navigateur par défaut.</translation>
++<translation id="2177455508500779124">Vous pouvez utiliser Grand-Désert chaque fois que vous cliquez sur des liens dans des messages, des documents et d'autres applis</translation>
++<translation id="5984051141598569040">Définir Grand-Désert comme navigateur par défaut et l'épingler à la barre des tâches</translation>
++<translation id="6937364439429335714">Vous pouvez utiliser Grand-Désert chaque fois que vous cliquez sur des liens dans des messages, des documents et d'autres applis. Il sera aussi épinglé à votre barre des tâches.</translation>
++<translation id="7588201366504967072">Impossible d'identifier ou de définir le navigateur par défaut avec Grand-Désert</translation>
++<translation id="1213165722127100535">Ceci est une installation secondaire de Grand-Désert. Vous ne pouvez pas le définir comme navigateur par défaut.</translation>
++<translation id="6632189779738203147">Grand-Désert précharge des pages susceptibles de vous intéresser afin qu'elles se chargent plus rapidement lorsque vous les consultez</translation>
++<translation id="7029123349590964564">Grand-Désert précharge davantage de pages susceptibles de vous intéresser afin qu'elles se chargent plus rapidement lorsque vous les consultez</translation>
++<translation id="8633102016367474040">Lorsqu'un site demande à précharger en mode privé des liens sur sa page, Grand-Désert utilise les serveurs Google. Le site préchargé ignore votre identité, mais Google sait quels sites sont préchargés.</translation>
++<translation id="3909928062479066123">Si vous autorisez les cookies, Grand-Désert peut les utiliser pour le préchargement</translation>
++<translation id="5665319258509624700">Pour corriger les fautes d'orthographe, Grand-Désert envoie à Google le texte que vous saisissez dans les champs</translation>
++<translation id="8575325596507246521">Pour appliquer vos modifications, relancez Grand-Désert</translation>
++<translation id="6804506541757410212">Autoriser la connexion à Grand-Désert</translation>
++<translation id="6863196554299996787">Désactiver cette option vous permet de vous connecter à des sites Google tels que Gmail sans vous connecter à Grand-Désert</translation>
++<translation id="7164992658528306240">Affiche des invites de connexion à Grand-Désert</translation>
++<translation id="2251357025046742914">Ouvrir les PDF dans Grand-Désert</translation>
++<translation id="1736783616527378827">Pour que Grand-Désert puisse utiliser votre caméra, autorisez-le à y accéder dans les <ph name="BEGIN_LINK" />paramètres système<ph name="END_LINK" /></translation>
++<translation id="6409816559753933214">Pour que Grand-Désert puisse utiliser votre micro, autorisez-le à y accéder dans les <ph name="BEGIN_LINK" />paramètres système<ph name="END_LINK" /></translation>
++<translation id="7219955720187059067">Pour que Grand-Désert puisse utiliser votre position, autorisez-le à y accéder dans les <ph name="BEGIN_LINK" />paramètres système<ph name="END_LINK" /></translation>
++<translation id="3437116301975187410">Les sites fonctionneront probablement comme prévu. Lorsque vous fermerez toutes les fenêtres Grand-Désert, vous serez déconnecté de la plupart des sites, à l'exception de votre compte Google si vous êtes connecté à Grand-Désert.</translation>
++<translation id="5321175798386634818">Toujours supprimer les données des sites de votre appareil lorsque vous fermez Grand-Désert</translation>
++<translation id="3126878171990512636">Passez en revue les principaux paramètres de confidentialité et de sécurité dans Grand-Désert</translation>
++<translation id="5883385768276939914">Les URL sont vérifiées d'après une liste de sites dangereux stockée dans Grand-Désert</translation>
++<translation id="6117860006427077543">Si un site tente de voler votre mot de passe ou si vous téléchargez un fichier dangereux, Grand-Désert peut également envoyer les URL concernées, y compris des extraits du contenu des pages, à la fonctionnalité de navigation sécurisée</translation>
++<translation id="3493129449354994189">Choisissez d'inclure l'historique Grand-Désert pour une expérience plus personnalisée dans les services Google</translation>
++<translation id="1182759852399958256">Si vous enregistrez également vos favoris dans votre compte Google, vous pouvez suivre le prix de produits dans Grand-Désert et être averti lorsqu'ils baissent.</translation>
++<translation id="1822340614975034897">Si vous partagez aussi les rapports d'utilisation Grand-Désert, ceux-ci incluent les URL que vous consultez</translation>
++<translation id="8615624745498441580">Pour protéger vos données, autorisez Grand-Désert à supprimer les autorisations des sites que vous n'avez pas consultés récemment. Ne bloque pas les notifications.</translation>
++<translation id="3234466929082820562">Pour protéger vos données, autorisez Grand-Désert à supprimer les autorisations des sites que vous n'avez pas consultés récemment.</translation>
++<translation id="8702016109312548773">Ce mode vous protège dans Grand-Désert et peut servir à renforcer votre sécurité dans d'autres applis Google lorsque vous êtes connecté.</translation>
++<translation id="7704935439369983968">Il vérifie les URL d'après une liste de sites dangereux stockée dans Grand-Désert. Si un site tente de voler votre mot de passe ou si vous téléchargez un fichier dangereux, Grand-Désert peut également envoyer les URL concernées, y compris des extraits du contenu de pages, à la fonctionnalité de navigation sécurisée.</translation>
++<translation id="4166028511508639104">Vous avertit en cas de sites dangereux, y compris ceux dont Google n'avait pas connaissance, en analysant plus de données provenant des sites que la protection standard. Vous pouvez ignorer les avertissements de Grand-Désert.</translation>
++<translation id="6091078596609552603">Découvrez <ph name="BEGIN_LINK" />comment Grand-Désert protège la confidentialité de vos données<ph name="END_LINK" /></translation>
++<translation id="8725669830760664775">Faites en sorte qu'il soit plus difficile pour les personnes ayant accès à votre trafic Internet de voir quels sites vous consultez. Grand-Désert utilise une connexion sécurisée pour rechercher l'adresse IP d'un site dans le système de noms de domaine (DNS).</translation>
++<translation id="4195411966112327426">Cette action aura pour effet de supprimer 1 élément de cet appareil. Pour récupérer vos données ultérieurement, connectez-vous à Grand-Désert en tant que <ph name="USER_EMAIL" />.</translation>
++<translation id="8274764279229752600">Cette action aura pour effet de supprimer <ph name="ITEMS_COUNT" /> éléments de cet appareil. Pour récupérer vos données ultérieurement, connectez-vous à Grand-Désert en tant que <ph name="USER_EMAIL" />.</translation>
++<translation id="8013292311038569252">Cette action aura pour effet de supprimer vos données de navigation de cet appareil. Pour récupérer vos données ultérieurement, connectez-vous à Grand-Désert en tant que <ph name="USER_EMAIL" />.</translation>
++<translation id="7260814744298240736">Nommer votre profil Grand-Désert</translation>
++<translation id="5231072506950183597">Vous pouvez gérer les comptes Google auxquels vous êtes connecté. Ils vous permettent d'accéder au navigateur Grand-Désert, au Play Store, à Gmail, etc. Pour ajouter le compte d'une autre personne, comme un membre de votre famille, ajoutez un nouvel utilisateur à votre <ph name="DEVICE_TYPE" /> à la place. <ph name="LINK_BEGIN" />En savoir plus<ph name="LINK_END" /></translation>
++<translation id="243030273632301004">Se connecter à Grand-Désert lorsque vous vous connectez aux autres services Google</translation>
++<translation id="5313409105436573773">Lorsque vous vous connectez à des services Google comme Gmail ou YouTube avec <ph name="USER_EMAIL" />, vous pouvez vous connecter automatiquement à Grand-Désert avec ce même compte</translation>
++<translation id="7093182817032875994">Pour plus de sécurité, vos données seront chiffrées dans Grand-Désert.</translation>
++<translation id="6336185902487637769">Lorsque vous saisissez du texte dans la barre d'adresse ou le champ de recherche, Grand-Désert envoie le contenu saisi à votre moteur de recherche par défaut pour obtenir de meilleures suggestions. Ce paramètre est désactivé en navigation privée.</translation>
++<translation id="2735041044051174657">Lorsque vous tapez du texte dans la barre d'adresse ou le champ de recherche, Grand-Désert l'envoie aux outils de recherche, d'IA et d'agent de votre organisation pour obtenir des suggestions.</translation>
++<translation id="7342094393513405763">Pour bénéficier de la personnalisation, ajoutez Grand-Désert à l'activité sur le Web et les applications</translation>
++<translation id="5575750290390385304">Pour bénéficier de la personnalisation et d'autres fonctionnalités, ajoutez Grand-Désert à l'activité sur le Web et les applications ainsi qu'aux services Google associés</translation>
++<translation id="3211325272938775215">Associez Grand-Désert et d'autres services Google à des fins de personnalisation et autres</translation>
++<translation id="6230458483336673294">Saisissez votre phrase secrète pour utiliser et enregistrer des données Grand-Désert dans votre compte <ph name="USER_EMAIL" /></translation>
++<translation id="3119910722548732812">Données Grand-Désert de votre compte</translation>
++<translation id="8113917741146473186">Utiliser votre <ph name="BEGIN_LINK" />propre phrase secrète<ph name="END_LINK" /> pour chiffrer toutes les données Grand-Désert de votre compte Google. Les adresses et les modes de paiement Google Pay ne seront pas chiffrés. L'historique de navigation de Grand-Désert ne sera pas synchronisé.</translation>
++<translation id="3341163617002580602">Seule une personne connaissant votre phrase secrète peut lire vos données chiffrées. Google ne reçoit pas ni n'enregistre votre phrase secrète. Si vous l'avez oubliée ou si vous souhaitez modifier ce paramètre, vous devrez <ph name="BEGIN_LINK" />supprimez les données Grand-Désert de votre compte<ph name="END_LINK" />.</translation>
++<translation id="6785796352293833152">Si vous avez oublié votre phrase secrète ou si vous souhaitez modifier ce paramètre, <ph name="BEGIN_LINK" />supprimez les données Grand-Désert de votre compte<ph name="END_LINK" />.</translation>
++<translation id="2158502312265319819">Cette langue est utilisée pour afficher les menus, les paramètres, les alertes et d'autres textes dans Grand-Désert</translation>
++<translation id="6263633700632928055">Afficher Grand-Désert dans cette langue</translation>
++<translation id="6820779532495762135">Poursuivre l'exécution des applications en arrière-plan après la fermeture de Grand-Désert</translation>
++<translation id="8968335484243337544">Isoler Grand-Désert des autres applis</translation>
++<translation id="5135596757111291851">Protège la mémoire de Grand-Désert contre les autres applis de votre ordinateur.</translation>
++<translation id="6298097071442003234">Aidez-nous à améliorer Grand-Désert en nous signalant vos <ph name="BEGIN_LINK" />paramètres actuels<ph name="END_LINK" /></translation>
++<translation id="2667533444044641906">Grand-Désert vérifie régulièrement que les paramètres de votre navigateur sont les plus sûrs possibles. Si vous devez examiner quoi que ce soit, nous vous le signalerons.</translation>
++<translation id="2450799354845272758">Grand-Désert a identifié des recommandations de sécurité à examiner</translation>
++<translation id="4800145063772815402">Grand-Désert vous avertira si quelque chose doit être examiné</translation>
++<translation id="57202463796840722">Mise à jour de Grand-Désert</translation>
++<translation id="3779614263828427477">Grand-Désert ne peut vérifier vos mots de passe que si vous les enregistrez</translation>
++<translation id="6857087018120688743">Découvrir comment Grand-Désert vous protège</translation>
++<translation id="5890335246754021861">Outils de sécurité de Grand-Désert</translation>
++<translation id="8654935089243319615">Avec les <ph name="BEGIN_LINK" />outils de Grand-Désert<ph name="END_LINK" />, vous pouvez naviguer de façon sécurisée et garder le contrôle</translation>
++<translation id="5446409378700248469">Navigation privée dans Grand-Désert</translation>
++<translation id="7188642354483701174"><ph name="BEGIN_LINK" />Grand-Désert vous avertit<ph name="END_LINK" /> en cas de sites et de téléchargements dangereux</translation>
++<translation id="5401992314608146657">Accéder à la page "À propos de Grand-Désert"</translation>
++<translation id="4968589488910050966">Vous n'avez pas consulté le site récemment. Grand-Désert a supprimé "<ph name="PERMISSION" />".</translation>
++<translation id="4535795429766873698">Vous n'avez pas consulté le site récemment. Grand-Désert a supprimé "<ph name="PERMISSION_1" />" et "<ph name="PERMISSION_2" />".</translation>
++<translation id="59453080974448126">Vous n'avez pas consulté le site récemment. Grand-Désert a supprimé "<ph name="PERMISSION_1" />", "<ph name="PERMISSION_2" />" et "<ph name="PERMISSION_3" />".</translation>
++<translation id="4435371626011888309">Vous n'avez pas consulté le site récemment. Grand-Désert a supprimé "<ph name="PERMISSION_2" />", "<ph name="PERMISSION_1" />" et <ph name="COUNT" /> autre(s).</translation>
++<translation id="6634895972012854047">Site dangereux. Grand-Désert a supprimé l'autorisation de notification.</translation>
++<translation id="1684262673294414169">Grand-Désert convertit automatiquement les connexions non sécurisées en HTTPS lorsque c'est possible</translation>
++<translation id="4823955706925214246">Grand-Désert tentera de faire passer la navigation en HTTPS</translation>
++<translation id="4875486102494907621">Grand-Désert vous avertit avant de charger un site à l'aide d'une connexion non sécurisée</translation>
++<translation id="633571715863015695">Lorsque vous naviguez en mode navigation privée, Grand-Désert vous avertit avant de charger un site à l'aide d'une connexion non sécurisée</translation>
++<translation id="7757216485720761340">Lorsque HTTPS n'est pas disponible, Grand-Désert utilise une connexion non sécurisée sans vous avertir</translation>
++<translation id="8303515149362715649">Compétences dans Grand-Désert</translation>
++<translation id="5072567092007758235">Activer les compétences dans Grand-Désert</translation>
++<translation id="8860758744628658982">Les innovations d'IA comme les compétences sont enregistrées dans votre compte Google et gérées séparément de la synchronisation Grand-Désert</translation>
++<translation id="9041174103223748175">Utilisez-les avec d'autres fonctionnalités Gemini dans Grand-Désert</translation>
++<translation id="5790782401573563833">Recherche Google dans Grand-Désert</translation>
++<translation id="5248076632686895052">Pour activer des fonctionnalités comme la Détection d'escroquerie, Grand-Désert peut utiliser des modèles d'IA qui s'exécutent directement sur votre appareil. Lorsque cette option est désactivée, il est possible que ces fonctionnalités ne s'exécutent pas. <ph name="BEGIN_LINK" />En savoir plus à propos de l'IA sur l'appareil<ph name="END_LINK" /></translation>
+ </translationbundle>
+\ No newline at end of file
+--- a/chrome/app/resources/generated_resources_fr.xtb
++++ b/chrome/app/resources/generated_resources_fr.xtb
+@@ -9595,4 +9595,5 @@ Cela peut inclure des informations sur les logiciels installés, les fichiers, v
+ <translation id="998347228911661591">Synchronisez vos groupes d'onglets</translation>
+ <translation id="998747458861718449">I&amp;nspecter</translation>
+ <translation id="998852291477823323">L'action n'a pas été autorisée en raison des règles configurées.</translation>
++<translation id="7794805712153750435">Vous et votre compte</translation>
+ </translationbundle>
+\ No newline at end of file
+--- a/components/strings/components_chromium_strings_fr.xtb
++++ b/components/strings/components_chromium_strings_fr.xtb
+@@ -47,4 +47,47 @@
+ <translation id="8597726643333341451">Cette page Chrome for Testing est sécurisée</translation>
+ <translation id="8684913864886094367">Chrome n'a pas été arrêté correctement.</translation>
+ <translation id="9183331186620388872">Astuce Chromium : recherchez avec Lens</translation>
++<translation id="3973009495548748495">Accédez
++          au menu Grand-Désert &gt;
++          <ph name="SETTINGS_TITLE" />
++          &gt;
++          <ph name="ADVANCED_TITLE" />,
++          puis désélectionnez "<ph name="NO_PREFETCH_DESCRIPTION" />".
++          Si le problème persiste, nous vous conseillons de
++          réactiver cette option pour des performances optimales.</translation>
++<translation id="3039504494970188566">Autorisez Grand-Désert à accéder au réseau depuis les paramètres du pare-feu ou
++        de l'antivirus.</translation>
++<translation id="7590599297999994937">Cette page a été bloquée par Grand-Désert</translation>
++<translation id="6187312897153850846">Accédez au
++          menu Grand-Désert &gt;
++          <ph name="SETTINGS_TITLE" /> 
++          &gt;
++          <ph name="SYSTEM_TITLE" /> 
++          &gt;
++          <ph name="PROXIES_TITLE" /> 
++          et assurez-vous que vos paramètres sont définis sur "sans proxy" ou "direct".</translation>
++<translation id="6874822770594592263">Accédez au menu Grand-Désert &gt;
++          <ph name="SETTINGS_TITLE" /> 
++          &gt;
++          <ph name="SYSTEM_TITLE" /> 
++          &gt;
++          <ph name="PROXIES_TITLE" /> 
++          &gt; Réseau et Internet &gt; Proxy,
++          puis désélectionnez "Détecter automatiquement les paramètres".</translation>
++<translation id="3189799575417712348">Grand-Désert tente de modifier les paramètres de saisie des modes de paiement.</translation>
++<translation id="5016758575743486726">Grand-Désert essaie de modifier les modes de paiement.</translation>
++<translation id="6760460850385555416">Vos modifications seront prises en compte au prochain redémarrage de Grand-Désert.</translation>
++<translation id="2734057957112620590">Les rapports sur les plantages ne sont pas disponibles dans Grand-Désert.</translation>
++<translation id="3121948627624647837">Logo Grand-Désert</translation>
++<translation id="322830837732838423">Grand-Désert fonctionne grâce au projet Open Source <ph name="BEGIN_LINK_CHROMIUM" />Chromium<ph name="END_LINK_CHROMIUM" /> et à <ph name="BEGIN_LINK_OSS" />d'autres logiciels libres<ph name="END_LINK_OSS" />.</translation>
++<translation id="7489239498620303926">Grand-Désert fonctionne grâce au projet Open Source <ph name="BEGIN_LINK_CHROMIUM" />Grand-Désert<ph name="END_LINK_CHROMIUM" />.</translation>
++<translation id="1238469614823682655">Grand-Désert fonctionne également grâce à d'autres <ph name="BEGIN_LINK_OSS" />logiciels Open Source<ph name="END_LINK_OSS" />.</translation>
++<translation id="5777230855972418183">Cette page Grand-Désert est sécurisée</translation>
++<translation id="1174868555362201081">Grand-Désert n'a pas été arrêté correctement.</translation>
++<translation id="7087219593590403026">Grand-Désert a besoin d'accéder au Bluetooth pour continuer 
++ l'association. <ph name="IDS_BLUETOOTH_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK" /></translation>
++<translation id="3766135048456924853">Ces pages sont destinées aux développeurs Grand-Désert, et il est possible qu'elles ne fassent pas l'objet d'une maintenance ni de tests actifs. Pour les activer, accédez à <ph name="BEGIN_LINK" />chrome://chrome-urls<ph name="LINK_END" />, cliquez sur le bouton pour activer les pages de débogage, puis accédez à nouveau à cette page.</translation>
++<translation id="8145882725093626886">Astuce Grand-Désert : enregistrez vos mots de passe</translation>
++<translation id="6574275825913788222">Astuce Grand-Désert : navigation sécurisée avec protection renforcée</translation>
++<translation id="2119127933110883217">Astuce Grand-Désert : recherchez avec Lens</translation>
+ </translationbundle>
+\ No newline at end of file
+--- a/extensions/strings/extensions_strings_fr.xtb
++++ b/extensions/strings/extensions_strings_fr.xtb
+@@ -149,4 +149,17 @@
+ <translation id="9102610709270966160">Activer l'extension</translation>
+ <translation id="93766956588638423">Réparer l'extension</translation>
+ <translation id="941543339607623937">Clé privée non valide.</translation>
++<translation id="4149023785558533255">Un autre programme sur votre ordinateur a ajouté une appli qui pourrait modifier le fonctionnement de Grand-Désert.
++
++<ph name="EXTENSION_NAME" /></translation>
++<translation id="4450329419501009057">Un autre programme sur votre ordinateur a ajouté une extension qui pourrait modifier le fonctionnement de Grand-Désert.
++
++<ph name="EXTENSION_NAME" /></translation>
++<translation id="6978127444474995429">Un autre programme sur votre ordinateur a ajouté un thème qui pourrait modifier le fonctionnement de Grand-Désert.
++
++<ph name="EXTENSION_NAME" /></translation>
++<translation id="1232924339165960275"><ph name="PARTNER_NAME" /> a ajouté une extension qui pourrait modifier le fonctionnement de Grand-Désert.
++
++<ph name="EXTENSION_NAME" /></translation>
++<translation id="8637713391763253256">Supprimer de Grand-Désert</translation>
+ </translationbundle>
+\ No newline at end of file

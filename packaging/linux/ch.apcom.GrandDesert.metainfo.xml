@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ch.apcom.GrandDesert</id>
+  <launchable type="desktop-id">grand-desert.desktop</launchable>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>BSD-3-Clause</project_license>
+  <name>Grand-Désert</name>
+  <summary>Navigateur web édité en Suisse</summary>
+  <summary xml:lang="en">Web browser from Switzerland</summary>
+  <developer id="ch.apcom"><name>apcom solutions SA</name></developer>
+  <description>
+    <p>Navigateur construit sur Chromium. Services des grandes plateformes retirés, DNS chiffré, HTTPS exigé, cookies tiers bloqués.</p>
+    <p xml:lang="en">Browser built on Chromium. Large platform services removed, encrypted DNS, HTTPS required, third-party cookies blocked.</p>
+  </description>
+  <url type="homepage">https://grand-desert.ch</url>
+  <url type="bugtracker">https://github.com/Apcom-Solutions-SA/grand-desert/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/Apcom-Solutions-SA/grand-desert/main/docs/img/accueil.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="@VERSION@" date="@DATE@"/>
+  </releases>
+</component>

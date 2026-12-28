@@ -1,0 +1,92 @@
+--- a/chrome/browser/net/default_dns_over_https_config_source.cc
++++ b/chrome/browser/net/default_dns_over_https_config_source.cc
+@@ -27,9 +27,16 @@ DefaultDnsOverHttpsConfigSource::DefaultDnsOverHttpsConfigSource(
+   // result in reentrancy and mess up registration between this code and
+   // NetworkService creation.
+   if (set_up_pref_defaults) {
++    // Grand-Désert : DNS-over-HTTPS activé par défaut en mode « secure » vers
++    // Quad9 (fondation suisse à but non lucratif, filtrage des domaines
++    // malveillants). Tient lieu de protection réseau après la désactivation de
++    // Safe Browsing ; toute résolution DNS passe chiffrée par Quad9.
+     local_state->SetDefaultPrefValue(prefs::kDnsOverHttpsMode,
+                                      base::Value(SecureDnsConfig::ModeToString(
+-                                         net::SecureDnsMode::kOff)));
++                                         net::SecureDnsMode::kSecure)));
++    local_state->SetDefaultPrefValue(
++        prefs::kDnsOverHttpsTemplates,
++        base::Value("https://dns.quad9.net/dns-query"));
+   }
+ }
+ 
+diff --git a/chrome/browser/renderer_preferences_util.cc b/chrome/browser/renderer_preferences_util.cc
+index 8a64a3bcb6a1b..c6c845a419e5d 100644
+--- a/chrome/browser/renderer_preferences_util.cc
++++ b/chrome/browser/renderer_preferences_util.cc
+@@ -156,15 +156,10 @@ void UpdateFromSystemSettings(blink::RendererPreferences* prefs,
+   prefs->enable_referrers = pref_service->GetBoolean(prefs::kEnableReferrers);
+   prefs->enable_do_not_track =
+       pref_service->GetBoolean(prefs::kEnableDoNotTrack);
+-  // TODO(crbug.com/40745270): Clean up kGlobalPrivacyControlForce &
+-  // kGlobalPrivacyControlDevToolsOverridest.
+-  if (base::FeatureList::IsEnabled(
+-          universal_optout::features::kUniversalOptOut) &&
+-      base::FeatureList::IsEnabled(
+-          universal_optout::features::kUniversalOptOutSettings)) {
+-    prefs->is_global_privacy_control_setting_enabled = pref_service->GetBoolean(
+-        universal_optout::prefs::kUniversalOptOutEnabled);
+-  }
++  // Grand-Désert : Global Privacy Control émis en permanence (en-tête
++  // Sec-GPC: 1 et navigator.globalPrivacyControl = true), sans dépendre du
++  // cadre géo-ciblé universal_optout. Signal d'opt-out envoyé à tous les sites.
++  prefs->is_global_privacy_control_setting_enabled = true;
+   prefs->enable_encrypted_media =
+       pref_service->GetBoolean(prefs::kEnableEncryptedMedia);
+ 
+--- a/chrome/browser/ui/browser_ui_prefs.cc
++++ b/chrome/browser/ui/browser_ui_prefs.cc
+@@ -150,8 +150,9 @@ void RegisterBrowserUserPrefs(user_prefs::PrefRegistrySyncable* registry) {
+   registry->RegisterDictionaryPref(prefs::kBrowserWindowPlacement);
+   registry->RegisterDictionaryPref(prefs::kBrowserWindowPlacementPopup);
+   registry->RegisterDictionaryPref(prefs::kAppWindowPlacement);
++  // Grand-Désert : Do Not Track activé par défaut.
+   registry->RegisterBooleanPref(
+-      prefs::kEnableDoNotTrack, false,
++      prefs::kEnableDoNotTrack, true,
+       user_prefs::PrefRegistrySyncable::SYNCABLE_PREF);
+ #if !BUILDFLAG(IS_CHROMEOS) && !BUILDFLAG(IS_ANDROID)
+   registry->RegisterBooleanPref(prefs::kPrintPreviewUseSystemDefaultPrinter,
+@@ -224,8 +225,10 @@ void RegisterBrowserUserPrefs(user_prefs::PrefRegistrySyncable* registry) {
+                                 false);
+ #endif
+ 
++  // Grand-Désert : mode HTTPS-Only activé par défaut (toute navigation en clair
++  // déclenche un avertissement ; l'utilisateur garde la main pour poursuivre).
+   registry->RegisterBooleanPref(
+-      prefs::kHttpsOnlyModeEnabled, false,
++      prefs::kHttpsOnlyModeEnabled, true,
+       user_prefs::PrefRegistrySyncable::SYNCABLE_PREF);
+   registry->RegisterBooleanPref(
+       prefs::kHttpsFirstBalancedMode, false,
+diff --git a/components/browsing_data/core/pref_names.cc b/components/browsing_data/core/pref_names.cc
+index 7a288f5df4f5e..53f6aca7496d3 100644
+--- a/components/browsing_data/core/pref_names.cc
++++ b/components/browsing_data/core/pref_names.cc
+@@ -14,7 +14,17 @@ namespace browsing_data::prefs {
+ void RegisterBrowserUserPrefs(user_prefs::PrefRegistrySyncable* registry) {
+   registry->RegisterListPref(kBrowsingDataLifetime);
+   registry->RegisterBooleanPref(kClearBrowsingDataOnExitDeletionPending, false);
+-  registry->RegisterListPref(kClearBrowsingDataOnExitList);
++  // Grand-Désert : efface les données de navigation à CHAQUE fermeture du
++  // navigateur (cycle de données « navigation privée » appliqué au profil
++  // normal, sans sacrifier la page d'accueil souveraine ni les extensions).
++  // Historique, téléchargements, cookies et données de site, cache.
++  base::ListValue clear_on_exit_defaults;
++  clear_on_exit_defaults.Append("browsing_history");
++  clear_on_exit_defaults.Append("download_history");
++  clear_on_exit_defaults.Append("cookies_and_other_site_data");
++  clear_on_exit_defaults.Append("cached_images_and_files");
++  registry->RegisterListPref(kClearBrowsingDataOnExitList,
++                             std::move(clear_on_exit_defaults));
+ #if BUILDFLAG(IS_IOS)
+   registry->RegisterIntegerPref(
+       kDeleteTimePeriod,

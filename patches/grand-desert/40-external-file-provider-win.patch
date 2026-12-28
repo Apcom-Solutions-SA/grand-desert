@@ -1,0 +1,24 @@
+diff --git a/chrome/browser/extensions/external_provider_impl.cc b/chrome/browser/extensions/external_provider_impl.cc
+index ba8b69a1b094c..0ea0442a65c73 100644
+--- a/chrome/browser/extensions/external_provider_impl.cc
++++ b/chrome/browser/extensions/external_provider_impl.cc
+@@ -899,6 +899,19 @@ void ExternalProviderImpl::CreateExternalProviders(
+         ManifestLocation::kExternalPrefDownload, Extension::NO_FLAGS);
+     registry_provider->set_allow_updates(true);
+     provider_list->push_back(std::move(registry_provider));
++
++    // Grand-Désert : source d'extensions externes par FICHIER, pour préinstaller
++    // des extensions embarquées dans la distribution (p. ex. le gestionnaire de
++    // mots de passe Proton Pass) sans dépendre du registre ni du Web Store.
++    // Lit <DIR_MODULE>/extensions/external_extensions.json (CRX locale).
++    provider_list->push_back(std::make_unique<ExternalProviderImpl>(
++        service,
++        base::MakeRefCounted<ExternalPrefLoader>(
++            chrome::DIR_EXTERNAL_EXTENSIONS, ExternalPrefLoader::NONE,
++            nullptr),
++        profile, ManifestLocation::kExternalPref,
++        ManifestLocation::kExternalPrefDownload,
++        Extension::WAS_INSTALLED_BY_DEFAULT));
+ #else
+     provider_list->push_back(std::make_unique<ExternalProviderImpl>(
+         service,

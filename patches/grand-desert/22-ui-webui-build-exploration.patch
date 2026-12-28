@@ -1,0 +1,12 @@
+diff --git a/chrome/browser/ui/webui/BUILD.gn b/chrome/browser/ui/webui/BUILD.gn
+index c56b156d64f18..2f493cf5b2a9c 100644
+--- a/chrome/browser/ui/webui/BUILD.gn
++++ b/chrome/browser/ui/webui/BUILD.gn
+@@ -278,6 +277,7 @@ source_set("configs") {
+     deps += [
+       "//chrome/browser/ui/webui/bookmarks",
+       "//chrome/browser/ui/webui/downloads",
++      "//chrome/browser/ui/webui/exploration",
+       "//chrome/browser/ui/webui/support_tool",
+       "//chrome/browser/ui/webui/system",
+       "//chrome/browser/ui/webui/user_education_internals",

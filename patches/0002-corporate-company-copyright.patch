@@ -1,0 +1,16 @@
+Corporate : société et copyright = "apcom solutions SA" (au lieu de "The Chromium Authors")
+sur les pages À propos. Branding Chromium normal (bloc <else>).
+
+--- a/chrome/app/chromium_strings.grd
++++ b/chrome/app/chromium_strings.grd
+@@ -528,4 +528,4 @@
+         <else>
+           <message name="IDS_ABOUT_VERSION_COMPANY_NAME" desc="Company name on the about pages">
+-            The Chromium Authors
++            apcom solutions SA
+           </message>
+@@ -532,3 +532,3 @@
+           <message name="IDS_ABOUT_VERSION_COPYRIGHT" desc="Copyright information on the about pages">
+-            Copyright <ph name="YEAR">{0,date,y}<ex>2016</ex></ph> The Chromium Authors. All rights reserved.
++            Copyright <ph name="YEAR">{0,date,y}<ex>2016</ex></ph> apcom solutions SA. All rights reserved.
+           </message>

@@ -1,0 +1,34 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Grand-Désert
+GenericName=Navigateur web
+GenericName[de]=Webbrowser
+GenericName[en]=Web Browser
+GenericName[it]=Browser web
+Comment=Navigateur web édité en Suisse
+Comment[de]=Webbrowser aus der Schweiz
+Comment[en]=Web browser from Switzerland
+Comment[it]=Browser web dalla Svizzera
+Exec=/opt/grand-desert/grand-desert %U
+Icon=grand-desert
+Terminal=false
+StartupNotify=true
+StartupWMClass=grand-desert
+Categories=Network;WebBrowser;
+MimeType=application/pdf;application/xhtml+xml;text/html;text/xml;image/gif;image/jpeg;image/png;image/webp;x-scheme-handler/http;x-scheme-handler/https;
+Actions=new-window;new-private-window;
+
+[Desktop Action new-window]
+Name=Nouvelle fenêtre
+Name[de]=Neues Fenster
+Name[en]=New Window
+Name[it]=Nuova finestra
+Exec=/opt/grand-desert/grand-desert
+
+[Desktop Action new-private-window]
+Name=Nouvelle fenêtre de navigation privée
+Name[de]=Neues Inkognitofenster
+Name[en]=New Incognito Window
+Name[it]=Nuova finestra di navigazione in incognito
+Exec=/opt/grand-desert/grand-desert --incognito

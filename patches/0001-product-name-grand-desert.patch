@@ -1,0 +1,18 @@
+Nom produit affiché = "Grand-Désert" (avec accent) dans chromium_strings.grd.
+Le branding technique ASCII (GrandDesert) vient du fichier BRANDING (overlay) ;
+ici on ne touche QUE le nom visible par l'utilisateur (À propos, titres, gestionnaire de tâches...).
+Cible : bloc <else> (branding Chromium normal, pas "Chrome for Testing").
+
+--- a/chrome/app/chromium_strings.grd
++++ b/chrome/app/chromium_strings.grd
+@@ -295,8 +295,8 @@
+         <else>
+           <message name="IDS_PRODUCT_NAME" desc="The Chrome application name" translateable="false">
+-            Chromium
++            Grand-Désert
+           </message>
+           <message name="IDS_SHORT_PRODUCT_NAME" desc="The Chrome application short name." translateable="false">
+-            Chromium
++            Grand-Désert
+           </message>
+         </else>

@@ -1,0 +1,27 @@
+name: contrôle
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  patches:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Rejouer les patches sur Chromium
+        run: python3 scripts/verifier-patches.py --en-ligne
+
+  manifeste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tests du manifeste de mise à jour
+        run: node --test packaging/update/manifest.test.mjs

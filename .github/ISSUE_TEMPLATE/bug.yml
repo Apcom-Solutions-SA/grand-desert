@@ -1,0 +1,40 @@
+name: Défaut
+description: Signaler un défaut du navigateur
+labels: [défaut]
+body:
+  - type: markdown
+    attributes:
+      value: Une faille de sécurité se signale en privé, voir SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Menu, Aide, À propos de Grand-Désert
+    validations:
+      required: true
+  - type: dropdown
+    id: systeme
+    attributes:
+      label: Système
+      options: [Windows, Linux (.deb), Linux (AppImage)]
+    validations:
+      required: true
+  - type: textarea
+    id: etapes
+    attributes:
+      label: Étapes
+    validations:
+      required: true
+  - type: textarea
+    id: constat
+    attributes:
+      label: Résultat obtenu et résultat attendu
+    validations:
+      required: true
+  - type: dropdown
+    id: extensions
+    attributes:
+      label: Le défaut persiste-t-il sans les extensions ?
+      options: [Oui, Non, Non vérifié]
+    validations:
+      required: true

@@ -1,0 +1,17 @@
+diff --git a/tools/gritsettings/resource_ids.spec b/tools/gritsettings/resource_ids.spec
+index 0ec9775ff5ef5..4e94d2ad2afe4 100644
+--- a/tools/gritsettings/resource_ids.spec
++++ b/tools/gritsettings/resource_ids.spec
+@@ -1810,6 +1810,12 @@
+     "includes": [10140],
+   },
+ 
++  # Grand-Désert — page Nouvel onglet « Nouvelle exploration » (chrome://exploration).
++  "<(SHARED_INTERMEDIATE_DIR)/chrome/browser/resources/exploration/resources.grd": {
++    "META": {"sizes": {"includes": [20]}},
++    "includes": [10240],
++  },
++
+   "<(SHARED_INTERMEDIATE_DIR)/THIS_IS_A_PLACEHOLDER.grd": {
+     "META": {"sizes": {"includes": [800]}},
+     "includes": [12000],

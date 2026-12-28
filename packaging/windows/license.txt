@@ -1,0 +1,27 @@
+﻿CONDITIONS D'UTILISATION : GRAND-DÉSERT
+
+Éditeur : apcom solutions SA, Nendaz, Suisse.
+
+1. Usage
+   L'installation et l'usage sont libres. L'installation se fait
+   dans votre compte utilisateur, sans droits administrateur.
+
+2. Licences
+   Le code d'apcom est publié sous licence BSD à trois clauses. Grand-Désert
+   repose sur Chromium (BSD à trois clauses) et d'autres composants libres,
+   listés dans le navigateur à l'adresse chrome://credits. Proton Pass et
+   uBlock Origin Lite sont distribués sous licence GPL 3.0.
+   Les présentes conditions ne limitent aucun droit accordé par ces licences.
+   Textes et sources : https://github.com/Apcom-Solutions-SA/grand-desert
+
+3. Données
+   Les recherches passent par grand-desert.ch, exploité par apcom. Les
+   réglages de confidentialité se modifient dans les paramètres.
+
+4. Mises à jour
+   Le navigateur ne se met pas à jour seul. Installez chaque nouvelle version.
+
+5. Garantie
+   Le logiciel est fourni en l'état, sans garantie. apcom solutions SA ne
+   répond pas des dommages liés à son usage, dans les limites du droit
+   applicable.

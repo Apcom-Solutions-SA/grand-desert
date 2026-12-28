@@ -1,0 +1,16 @@
+diff --git a/chrome/browser/ui/startup/first_run_service.cc b/chrome/browser/ui/startup/first_run_service.cc
+index 0ab672afcd6f8..bce99d451ffb7 100644
+--- a/chrome/browser/ui/startup/first_run_service.cc
++++ b/chrome/browser/ui/startup/first_run_service.cc
+@@ -82,7 +82,10 @@ bool IsFirstRunMarkedFinishedInPrefs() {
+ 
+ // static
+ void FirstRunService::RegisterLocalStatePrefs(PrefRegistrySimple* registry) {
+-  registry->RegisterBooleanPref(prefs::kFirstRunFinished, false);
++  // Grand-Désert : navigateur souverain dé-googlisé — pas d'intro de connexion
++  // Google ni de sélecteur de profil au premier lancement. On considère
++  // l'expérience de premier lancement (FRE) comme déjà effectuée.
++  registry->RegisterBooleanPref(prefs::kFirstRunFinished, true);
+ }
+ 
+ FirstRunService::FirstRunService(Profile& profile,
